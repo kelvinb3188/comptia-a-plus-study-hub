@@ -1,6 +1,6 @@
 # CompTIA A+ Study Hub
 
-Google Apps Script web app for CompTIA A+ Core 1 and Core 2 practice questions.
+A study guide for the CompTIA A+ exam that generates flashcards from incorrect answers and tells you where to find the correct answers.
 
 ## Source files
 
