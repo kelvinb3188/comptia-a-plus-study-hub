@@ -257,4 +257,593 @@
     .feedback-box.success { background: rgba(0, 230, 118, 0.12); border: 1px solid var(--accent-green); }
     .feedback-box.error { background: rgba(255, 61, 87, 0.12); border: 1px solid var(--accent-red); }
     .feedback-title { font-weight: 800; font-size: 1.05em; margin-bottom: 6px; }
-    .book-citation { margin-top: 10px; font-
+    .book-citation { margin-top: 10px; font-size: 0.88em; color: var(--accent-cyan); font-weight: 600; }
+    .action-row { margin-top: 24px; display: flex; justify-content: flex-end; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #000;
+      font-weight: 800;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    #results-view { display: none; }
+
+    .result-banner {
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      border: 2px solid var(--accent-cyan);
+      background: var(--bg-card);
+    }
+
+    .result-score {
+      font-size: 2.8em;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .result-message { font-size: 1.38em; font-weight: 700; margin: 12px 0; }
+
+    .domain-breakdown {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+
+    .domain-row { margin-bottom: 14px; }
+    .domain-row-header { display: flex; justify-content: space-between; font-size: 0.92em; font-weight: 700; margin-bottom: 5px; }
+    .domain-bar-bg { height: 10px; background: var(--bg-secondary); border-radius: 999px; overflow: hidden; }
+    .domain-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green)); }
+
+    .flashcard-header { margin: 24px 0 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .flashcards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .flashcard { background: transparent; height: 270px; perspective: 1000px; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 20px;
+      border: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .flashcard-front { background: var(--bg-card); border-color: var(--accent-magenta); }
+    .flashcard-back { background: var(--bg-secondary); border-color: var(--accent-green); transform: rotateY(180deg); }
+    .fc-tag { font-size: 0.75em; font-weight: 800; text-transform: uppercase; color: var(--accent-magenta); }
+    .flashcard-back .fc-tag { color: var(--accent-green); }
+
+    #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header role="banner">
+  <div class="brand-area">
+    <span class="brand-badge">CompTIA A+ PREP</span>
+    <select id="exam-selector" aria-label="Select CompTIA A+ Exam" onchange="loadSelectedExam()">
+      <option value="core1">Core 1 (220-1201) — 60 Random Unique Questions</option>
+      <option value="core2">Core 2 (220-1202) — 60 Random Unique Questions</option>
+    </select>
+    <button class="btn-icon" onclick="loadSelectedExam()" title="Reshuffle Questions">🔀 Reshuffle</button>
+    <button class="btn-icon" onclick="openSavedDeck()" title="Review Saved Missed Flashcards">🗂️ Saved Deck (<span id="saved-deck-badge">0</span>)</button>
+  </div>
+
+  <div class="top-right-controls" role="region" aria-label="Accessibility and Theme Controls">
+    <div class="a11y-toolbar">
+      <span class="a11y-label">A11y:</span>
+      <button class="btn-icon" onclick="adjustFontSize(-0.1)" aria-label="Decrease font size">A-</button>
+      <button class="btn-icon" onclick="adjustFontSize(0.1)" aria-label="Increase font size">A+</button>
+      <button class="btn-icon" id="btn-dyslexic" onclick="toggleDyslexicFont()" aria-pressed="false">Dyslexic Font</button>
+      <button class="btn-icon" id="btn-contrast" onclick="toggleHighContrast()" aria-pressed="false">High Contrast</button>
+      <button class="btn-icon" onclick="speakCurrentQuestion()" aria-label="Read question aloud">🔊 Read</button>
+    </div>
+    <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ Light Mode</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="student-note">
+    <strong style="color:var(--accent-cyan);">Hey fellow A+ study partner!</strong> Every session shuffles all 60 non-repeating questions and scrambles the A–D answer positions from the <em>Sybex CompTIA A+ Complete Study Guide (ISBN 9781394330041)</em> so you truly master the concepts!
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-pill"><span>Question</span><strong id="stat-progress">1 / 60</strong></div>
+    <div class="stat-pill"><span>Correct</span><strong id="stat-correct" style="color: var(--accent-green);">0</strong></div>
+    <div class="stat-pill"><span>Missed</span><strong id="stat-wrong" style="color: var(--accent-magenta);">0</strong></div>
+    <div class="stat-pill"><span>Accuracy</span><strong id="stat-accuracy">0%</strong></div>
+    <div class="stat-pill">
+      <span>90-Min Exam Timer</span>
+      <strong id="stat-timer">90:00</strong>
+      <div class="timer-controls">
+        <button class="timer-btn" id="timer-toggle-btn" onclick="toggleTimer()">Start</button>
+        <button class="timer-btn" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <section id="quiz-view" class="card" aria-live="polite">
+    <div class="card-top-row">
+      <span class="domain-tag" id="q-domain">Domain</span>
+      <span class="kbd-hint">Shortcuts: Keys <strong>A–D</strong> to answer • <strong>Enter</strong> for next</span>
+    </div>
+    <div class="question-text" id="q-text"></div>
+    <div class="options-list" id="options-container"></div>
+
+    <div class="feedback-box" id="feedback-box">
+      <div class="feedback-title" id="feedback-title"></div>
+      <div id="feedback-explanation"></div>
+      <div class="book-citation" id="feedback-citation"></div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </section>
+
+  <section id="results-view">
+    <div class="result-banner" id="result-banner-box">
+      <div style="text-transform:uppercase; font-weight:800; color:var(--accent-cyan); letter-spacing:1px;">Practice Exam & Study Deck</div>
+      <div class="result-score" id="final-score-pct">0%</div>
+      <div class="result-message" id="final-verdict-msg"></div>
+      <p id="final-subtext" style="color: var(--text-secondary); max-width: 620px; margin: 0 auto 20px;"></p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="loadSelectedExam()">🔀 Retake with New Shuffle</button>
+        <button class="btn-icon" style="padding:12px 18px;" onclick="clearSavedFlashcards()">🗑️ Clear Saved Deck</button>
+      </div>
+    </div>
+
+    <div class="domain-breakdown" id="domain-breakdown-box">
+      <h3 style="margin-bottom:14px;">📊 Accuracy by CompTIA A+ Domain</h3>
+      <div id="domain-bars"></div>
+    </div>
+
+    <div id="flashcards-section">
+      <div class="flashcard-header">
+        <h2>🗂️ Study Flashcards for Missed Questions (<span id="missed-count">0</span>)</h2>
+        <span style="font-size:0.85em; color:var(--text-secondary);">Click any card to flip for answer & book location</span>
+      </div>
+      <div class="flashcards-grid" id="flashcards-grid"></div>
+    </div>
+  </section>
+</main>
+
+<script src="questions.js"></script>
+<script>
+  const STORAGE_KEY = 'kb_comptia_aplus_missed_v1';
+  let questions = [];
+  let currentIndex = 0;
+  let score = 0;
+  let missedQuestions = [];
+  let domainStats = {};
+  let answeredCurrent = false;
+  let fontScale = 1.0;
+
+  let timerSeconds = 5400;
+  let timerInterval = null;
+
+  // Unbiased Fisher-Yates Array Shuffle
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // Deduplicates by question prompt, shuffles question order, and scrambles A-D options
+  function buildRandomizedNonRepetitiveExam(rawBank) {
+    const seenPrompts = new Set();
+    const uniquePool = [];
+
+    for (const item of rawBank) {
+      const normalized = item.question.trim().toLowerCase();
+      if (!seenPrompts.has(normalized)) {
+        seenPrompts.add(normalized);
+        uniquePool.push(item);
+      }
+    }
+
+    const shuffledQuestions = shuffleArray(uniquePool).slice(0, 60);
+
+    return shuffledQuestions.map((q, idx) => {
+      const pairedOptions = q.options.map((text, optIdx) => ({
+        text,
+        isCorrect: optIdx === q.answerIndex
+      }));
+      const shuffledOptions = shuffleArray(pairedOptions);
+
+      return {
+        ...q,
+        number: idx + 1,
+        options: shuffledOptions.map(o => o.text),
+        answerIndex: shuffledOptions.findIndex(o => o.isCorrect)
+      };
+    });
+  }
+
+  function getSavedDeck() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveMissedToDeck(qObj, examType) {
+    const deck = getSavedDeck();
+    const uid = `${examType}_${qObj.question.slice(0, 40)}`;
+    if (!deck.some(item => item.uid === uid)) {
+      deck.push({ ...qObj, uid, exam: examType.toUpperCase() });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(deck));
+    }
+    updateSavedBadge();
+  }
+
+  function updateSavedBadge() {
+    document.getElementById('saved-deck-badge').textContent = getSavedDeck().length;
+  }
+
+  function clearSavedFlashcards() {
+    localStorage.removeItem(STORAGE_KEY);
+    missedQuestions = [];
+    updateSavedBadge();
+    renderFlashcards([]);
+  }
+
+  function loadSelectedExam() {
+    const examType = document.getElementById('exam-selector').value;
+    document.getElementById('quiz-view').style.display = 'block';
+    document.getElementById('results-view').style.display = 'none';
+    stopConfetti();
+
+    const bank = examType === 'core2' ? CORE_2_BANK : CORE_1_BANK;
+    questions = buildRandomizedNonRepetitiveExam(bank);
+    currentIndex = 0;
+    score = 0;
+    missedQuestions = [];
+    domainStats = {};
+    updateSavedBadge();
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answeredCurrent = false;
+    const q = questions[currentIndex];
+    document.getElementById('q-domain').textContent = q.domain;
+    document.getElementById('q-text').textContent = `${q.number}. ${q.question}`;
+    document.getElementById('feedback-box').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+
+    const optionsDiv = document.getElementById('options-container');
+    optionsDiv.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    q.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.id = `opt-btn-${idx}`;
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${optText}</span>`;
+      btn.onclick = () => handleAnswer(idx, btn);
+      optionsDiv.appendChild(btn);
+    });
+
+    updateStats();
+  }
+
+  function handleAnswer(selectedIndex, clickedBtn) {
+    if (answeredCurrent) return;
+    answeredCurrent = true;
+
+    const examType = document.getElementById('exam-selector').value;
+    const q = questions[currentIndex];
+    const allBtns = document.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    if (!domainStats[q.domain]) domainStats[q.domain] = { correct: 0, total: 0 };
+    domainStats[q.domain].total++;
+
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackExp = document.getElementById('feedback-explanation');
+    const feedbackCit = document.getElementById('feedback-citation');
+
+    if (selectedIndex === q.answerIndex) {
+      score++;
+      domainStats[q.domain].correct++;
+      clickedBtn.classList.add('correct');
+      feedbackBox.className = 'feedback-box success';
+      feedbackTitle.innerHTML = '✅ Spot on! That is the correct choice.';
+      feedbackExp.textContent = `Why it's right: ${q.explanation}`;
+    } else {
+      clickedBtn.classList.add('incorrect');
+      allBtns[q.answerIndex].classList.add('correct');
+      missedQuestions.push(q);
+      saveMissedToDeck(q, examType);
+
+      feedbackBox.className = 'feedback-box error';
+      feedbackTitle.innerHTML = `❌ Not quite — the correct answer is ${['A','B','C','D'][q.answerIndex]}.`;
+      feedbackExp.textContent = `Study Note: ${q.explanation}`;
+    }
+
+    feedbackCit.textContent = `📖 Book Source: ${q.bookRef}`;
+    feedbackBox.style.display = 'block';
+
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = (currentIndex === questions.length - 1)
+      ? 'Finish Exam & View Flashcards 🎉'
+      : 'Next Question →';
+    nextBtn.style.display = 'inline-block';
+
+    updateStats();
+  }
+
+  function nextQuestion() {
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    } else {
+      showFinalResults();
+    }
+  }
+
+  function updateStats() {
+    const totalQ = questions.length || 60;
+    const answeredCount = currentIndex + (answeredCurrent ? 1 : 0);
+    document.getElementById('stat-progress').textContent = `${Math.min(currentIndex + 1, totalQ)} / ${totalQ}`;
+    document.getElementById('stat-correct').textContent = score;
+    document.getElementById('stat-wrong').textContent = missedQuestions.length;
+    const pct = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+    document.getElementById('stat-accuracy').textContent = `${pct}%`;
+    document.getElementById('progress-fill').style.width = `${(answeredCount / totalQ) * 100}%`;
+  }
+
+  function showFinalResults() {
+    if (timerInterval) toggleTimer();
+    document.getElementById('quiz-view').style.display = 'none';
+    document.getElementById('results-view').style.display = 'block';
+    document.getElementById('domain-breakdown-box').style.display = 'block';
+
+    const totalQ = questions.length;
+    const finalPct = Math.round((score / totalQ) * 100);
+    document.getElementById('final-score-pct').textContent = `${finalPct}% (${score}/${totalQ})`;
+
+    const verdictEl = document.getElementById('final-verdict-msg');
+    const subtextEl = document.getElementById('final-subtext');
+
+    if (finalPct >= 80) {
+      verdictEl.textContent = "🎉 CONGRATULATIONS! YOU PASSED! 🎉";
+      verdictEl.style.color = "var(--accent-green)";
+      subtextEl.textContent = "Awesome job! You crushed the CompTIA A+ practice objectives and are ready for exam day!";
+      launchConfetti();
+    } else if (finalPct >= 70) {
+      verdictEl.textContent = "😅 You passed, but barely!";
+      verdictEl.style.color = "var(--accent-amber)";
+      subtextEl.textContent = "You cleared the hurdle, but that margin is razor-thin. Flip through the flashcards below to lock down those weak spots!";
+    } else {
+      verdictEl.textContent = "Study some more and Keep at it. You can DO IT!";
+      verdictEl.style.color = "var(--accent-magenta)";
+      subtextEl.textContent = "Every A+ certified tech started right here. Review the custom flashcards below with your Sybex study guide and run it back!";
+    }
+
+    renderDomainBreakdown();
+    renderFlashcards(missedQuestions);
+  }
+
+  function openSavedDeck() {
+    const saved = getSavedDeck();
+    document.getElementById('quiz-view').style.display = 'none';
+    document.getElementById('results-view').style.display = 'block';
+    document.getElementById('domain-breakdown-box').style.display = 'none';
+    document.getElementById('final-score-pct').textContent = `${saved.length} Saved Cards`;
+    document.getElementById('final-verdict-msg').textContent = "Persistent Study Flashcard Deck";
+    document.getElementById('final-verdict-msg').style.color = "var(--accent-cyan)";
+    document.getElementById('final-subtext').textContent = "These cards persist in your browser across study sessions until you clear them.";
+    renderFlashcards(saved);
+  }
+
+  function renderDomainBreakdown() {
+    const container = document.getElementById('domain-bars');
+    container.innerHTML = '';
+    Object.keys(domainStats).sort().forEach(dom => {
+      const s = domainStats[dom];
+      const pct = Math.round((s.correct / s.total) * 100);
+      container.innerHTML += `
+        <div class="domain-row">
+          <div class="domain-row-header"><span>${dom}</span><span>${s.correct}/${s.total} (${pct}%)</span></div>
+          <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    });
+  }
+
+  function renderFlashcards(cardsList) {
+    const grid = document.getElementById('flashcards-grid');
+    document.getElementById('missed-count').textContent = cardsList.length;
+    grid.innerHTML = '';
+
+    if (cardsList.length === 0) {
+      grid.innerHTML = `<p style="color:var(--accent-green); font-weight:700;">Zero missed questions in this deck—100% perfection!</p>`;
+      return;
+    }
+
+    cardsList.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'flashcard';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.onclick = () => card.classList.toggle('flipped');
+      card.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+      };
+
+      card.innerHTML = `
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div>
+              <div class="fc-tag">${item.exam ? item.exam + ' • ' : ''}Card #${index + 1} • ${item.domain}</div>
+              <p style="margin-top:10px; font-weight:600;">${item.question}</p>
+            </div>
+            <div style="font-size:0.8em; color:var(--accent-cyan); font-weight:700;">↻ Click card to reveal answer & book page</div>
+          </div>
+          <div class="flashcard-back">
+            <div>
+              <div class="fc-tag">Correct Answer: ${item.options[item.answerIndex]}</div>
+              <p style="margin-top:8px; font-size:0.92em;">${item.explanation}</p>
+            </div>
+            <div style="font-size:0.82em; color:var(--accent-amber); font-weight:700; border-top:1px solid var(--border-color); padding-top:8px;">
+              📖 Found in: ${item.bookRef}
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('quiz-view').style.display === 'none') return;
+    const key = e.key.toUpperCase();
+    const map = { 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
+    if (!answeredCurrent && key in map) {
+      const btn = document.getElementById(`opt-btn-${map[key]}`);
+      if (btn) btn.click();
+    } else if (answeredCurrent && (e.key === 'Enter' || key === 'N')) {
+      nextQuestion();
+    }
+  });
+
+  function toggleTimer() {
+    const btn = document.getElementById('timer-toggle-btn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = 'Resume';
+    } else {
+      btn.textContent = 'Pause';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          const m = Math.floor(timerSeconds / 60);
+          const s = timerSeconds % 60;
+          document.getElementById('stat-timer').textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          showFinalResults();
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    timerSeconds = 5400;
+    document.getElementById('stat-timer').textContent = '90:00';
+    document.getElementById('timer-toggle-btn').textContent = 'Start';
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('theme-btn');
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.innerHTML = '🌙 Vivid Dark Mode';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.innerHTML = '☀️ Light Mode';
+    }
+  }
+
+  function adjustFontSize(delta) {
+    fontScale = Math.min(1.4, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+  }
+
+  function toggleDyslexicFont() {
+    const isActive = document.body.classList.toggle('dyslexic-font');
+    const btn = document.getElementById('btn-dyslexic');
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive);
+  }
+
+  function toggleHighContrast() {
+    const html = document.documentElement;
+    const isHigh = html.getAttribute('data-contrast') === 'high';
+    html.setAttribute('data-contrast', isHigh ? 'normal' : 'high');
+    const btn = document.getElementById('btn-contrast');
+    btn.classList.toggle('active', !isHigh);
+    btn.setAttribute('aria-pressed', !isHigh);
+  }
+
+  function speakCurrentQuestion() {
+    if (!('speechSynthesis' in window) || !questions[currentIndex]) return;
+    window.speechSynthesis.cancel();
+    const q = questions[currentIndex];
+    const utterance = new SpeechSynthesisUtterance(
+      `Question ${q.number}. ${q.question}. Option A: ${q.options[0]}. Option B: ${q.options[1]}. Option C: ${q.options[2]}. Option D: ${q.options[3]}.`
+    );
+    window.speechSynthesis.speak(utterance);
+  }
+
+  let confettiAnimId;
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#00f0ff', '#ff2a85', '#00e676', '#ffab00', '#8b5cf6'];
+    const particles = Array.from({ length: 140 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 140,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        p.y += 3.2;
+        p.x += Math.sin(p.d) * 1.2;
+        if (p.y > canvas.height) p.y = -10;
+      });
+      confettiAnimId = requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  function stopConfetti() {
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    const canvas = document.getElementById('confetti-canvas');
+    if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  window.onload = loadSelectedExam;
+</script>
+</body>
+</html>
