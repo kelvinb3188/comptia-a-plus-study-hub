@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>CompTIA A+ Study Hub</title>
+  <style>
+    /* =====================================================================
+       CSS VARIABLES: VIVID DARK MODE (DEFAULT) & CRISP LIGHT MODE
+       ===================================================================== */
+    :root {
+      --bg-primary: #0b0e17;
+      --bg-secondary: #131829;
+      --bg-card: #1a2138;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #2d3759;
+      
+      /* Vivid Accents */
+      --accent-cyan: #00f0ff;
+      --accent-magenta: #ff2a85;
+      --accent-purple: #8b5cf6;
+      --accent-green: #00e676;
+      --accent-amber: #ffab00;
+      --accent-red: #ff3d57;
+      
+      --font-scale: 1;
+      --line-height: 1.6;
+      --letter-spacing: 0px;
+      --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #cbd5e1;
+      --accent-cyan: #0284c7;
+      --accent-magenta: #db2777;
+      --accent-purple: #7c3aed;
+      --accent-green: #059669;
+      --accent-amber: #d97706;
+      --accent-red: #dc2626;
+    }
+
+    [data-contrast="high"] {
+      --bg-primary: #000000 !important;
+      --bg-secondary: #000000 !important;
+      --bg-card: #0a0a0a !important;
+      --text-primary: #ffff00 !important;
+      --text-secondary: #ffffff !important;
+      --border-color: #00ffff !important;
+    }
+
+    body.dyslexic-font {
+      --font-family: 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif;
+      --letter-spacing: 0.06em;
+      --line-height: 1.85;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      font-size: calc(16px * var(--font-scale));
+      line-height: var(--line-height);
+      letter-spacing: var(--letter-spacing);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* =====================================================================
+       TOP NAVIGATION & ACCESSIBILITY BAR
+       ===================================================================== */
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 2px solid var(--border-color);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #000;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      letter-spacing: 0.5px;
+    }
+
+    .exam-select-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--accent-cyan);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select:focus {
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.35);
+    }
+
+    /* Top-Right Controls: Accessibility + Dark Mode Toggle */
+    .top-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .a11y-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .a11y-label {
+      font-size: 0.75em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .btn-icon {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.85em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon:hover, .btn-icon.active {
+      background: var(--accent-purple);
+      color: #fff;
+      border-color: var(--accent-purple);
+    }
+
+    .theme-toggle {
+      background: linear-gradient(135deg, var(--accent-magenta), var(--accent-purple));
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 12px rgba(255, 42, 133, 0.4);
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER & STUDENT PERSONA BANNER
+       ===================================================================== */
+    .container {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .student-note {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.12), rgba(139, 92, 246, 0.12));
+      border-left: 4px solid var(--accent-cyan);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 24px;
+      font-size: 0.95em;
+    }
+
+    .student-note strong {
+      color: var(--accent-cyan);
+    }
+
+    /* Progress & Live Score Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat-pill span {
+      display: block;
+      font-size: 0.8em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .stat-pill strong {
+      font-size: 1.35em;
+      color: var(--accent-cyan);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+      transition: width 0.35s ease;
+    }
+
+    /* =====================================================================
+       QUESTION CARD & OPTIONS
+       ===================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .domain-tag {
+      display: inline-block;
+      background: rgba(139, 92, 246, 0.2);
+      color: var(--accent-cyan);
+      border: 1px solid var(--accent-purple);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82em;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .question-text {
+      font-size: 1.2em;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      padding: 15px 18px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      transform: translateX(4px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: rgba(0, 230, 118, 0.16);
+      border-color: var(--accent-green);
+      color: var(--text-primary);
+    }
+
+    .option-btn.incorrect {
+      background: rgba(255, 61, 87, 0.16);
+      border-color: var(--accent-red);
+      color: var(--text-primary);
+    }
+
+    .option-letter {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Instant Feedback Box */
+    .feedback-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 10px;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.success {
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid var(--accent-green);
+    }
+
+    .feedback-box.error {
+      background: rgba(255, 61, 87, 0.12);
+      border: 1px solid var(--accent-red);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.05em;
+      margin-bottom: 6px;
+    }
+
+    .book-citation {
+      margin-top: 10px;
+      font-size: 0.88em;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .action-row {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #000;
+      font-weight: 800;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.03);
+    }
+
+    /* =====================================================================
+       RESULTS, CELEBRATION & FLASHCARDS SECTION
+       ===================================================================== */
+    #results-view {
+      display: none;
+    }
+
+    .result-banner {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      border: 2px solid var(--accent-cyan);
+      background: var(--bg-card);
+    }
+
+    .result-score {
+      font-size: 3em;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .result-message {
+      font-size: 1.4em;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    /* Flashcards Grid */
+    .flashcard-header {
+      margin: 28px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .flashcard {
+      background: transparent;
+      height: 260px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: left;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 20px;
+      border: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .flashcard-front {
+      background: var(--bg-card);
+      border-color: var(--accent-magenta);
+    }
+
+    .flashcard-back {
+      background: var(--bg-secondary);
+      border-color: var(--accent-green);
+      transform: rotateY(180deg);
+    }
+
+    .fc-tag {
+      font-size: 0.75em;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent-magenta);
+    }
+
+    .flashcard-back .fc-tag {
+      color: var(--accent-green);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- =====================================================================
+     TOP HEADER: EXAM SELECTOR, ACCESSIBILITY & VIVID DARK MODE TOGGLE
+     ===================================================================== -->
+<header role="banner">
+  <div class="brand-area">
+    <span class="brand-badge">CompTIA A+ PREP</span>
+    <div class="exam-select-group">
+      <label for="exam-selector" style="font-weight:700; font-size:0.9em;">Study Exam:</label>
+      <select id="exam-selector" aria-label="Select CompTIA A+ Exam" onchange="loadSelectedExam()">
+        <option value="core1">Core 1 (220-1201) — 60 Questions</option>
+        <option value="core2">Core 2 (220-1202) — 60 Questions</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Top-Right Accessibility Functions + Dark/Light Mode Toggle -->
+  <div class="top-right-controls" role="region" aria-label="Accessibility and Theme Controls">
+    <div class="a11y-toolbar">
+      <span class="a11y-label">A11y:</span>
+      <button class="btn-icon" onclick="adjustFontSize(-0.1)" title="Decrease Text Size" aria-label="Decrease font size">A-</button>
+      <button class="btn-icon" onclick="adjustFontSize(0.1)" title="Increase Text Size" aria-label="Increase font size">A+</button>
+      <button class="btn-icon" id="btn-dyslexic" onclick="toggleDyslexicFont()" title="Toggle Dyslexia-Friendly Spacing & Font" aria-pressed="false">Dyslexic Font</button>
+      <button class="btn-icon" id="btn-contrast" onclick="toggleHighContrast()" title="Toggle High Contrast Mode" aria-pressed="false">High Contrast</button>
+      <button class="btn-icon" onclick="speakCurrentQuestion()" title="Read Question Aloud" aria-label="Read question aloud">🔊 Read</button>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Dark and Light Mode">
+      ☀️ Light Mode
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Student Persona Banner -->
+  <div class="student-note">
+    <strong>Hey fellow A+ study partner!</strong> I built this 60-question practice drill straight from my notes in the <em>Sybex CompTIA A+ Complete Study Guide (ISBN 9781394330041)</em>. Let's knock out all 60 questions—anything we miss automatically turns into a study flashcard with the exact book chapter at the end!
+  </div>
+
+  <!-- Live Stats -->
+  <div class="stats-bar">
+    <div class="stat-pill">
+      <span>Question</span>
+      <strong id="stat-progress">1 / 60</strong>
+    </div>
+    <div class="stat-pill">
+      <span>Correct</span>
+      <strong id="stat-correct" style="color: var(--accent-green);">0</strong>
+    </div>
+    <div class="stat-pill">
+      <span>Missed (Flashcards)</span>
+      <strong id="stat-wrong" style="color: var(--accent-magenta);">0</strong>
+    </div>
+    <div class="stat-pill">
+      <span>Current Accuracy</span>
+      <strong id="stat-accuracy">0%</strong>
+    </div>
+  </div>
+
+  <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- =====================================================================
+       QUIZ VIEW
+       ===================================================================== -->
+  <section id="quiz-view" class="card" aria-live="polite">
+    <div id="loading-msg">Loading 60 exam questions from Study Guide...</div>
+    
+    <div id="question-container" style="display:none;">
+      <span class="domain-tag" id="q-domain">Domain</span>
+      <div class="question-text" id="q-text">Question text goes here...</div>
+      
+      <div class="options-list" id="options-container"></div>
+
+      <!-- Instant Feedback Box -->
+      <div class="feedback-box" id="feedback-box">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div id="feedback-explanation"></div>
+        <div class="book-citation" id="feedback-citation"></div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">
+          Next Question →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       RESULTS & AUTO-GENERATED FLASHCARDS VIEW
+       ===================================================================== -->
+  <section id="results-view">
+    <div class="result-banner">
+      <div style="text-transform:uppercase; font-weight:800; color:var(--accent-cyan); letter-spacing:1px;">
+        60-Question Practice Exam Complete
+      </div>
+      <div class="result-score" id="final-score-pct">0%</div>
+      <div class="result-message" id="final-verdict-msg"></div>
+      <p id="final-subtext" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 20px;"></p>
+      <button class="btn-primary" onclick="loadSelectedExam()">↻ Retake Practice Exam</button>
+    </div>
+
+    <div id="flashcards-section">
+      <div class="flashcard-header">
+        <h2>🗂️ Study Flashcards for Missed Questions (<span id="missed-count">0</span>)</h2>
+        <span style="font-size:0.85em; color:var(--text-secondary);">Click any card to flip for answer & book location</span>
+      </div>
+      <div class="flashcards-grid" id="flashcards-grid"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // =========================================================================
+  // STATE VARIABLES
+  // =========================================================================
+  let questions = [];
+  let currentIndex = 0;
+  let score = 0;
+  let missedQuestions = [];
+  let answeredCurrent = false;
+  let fontScale = 1.0;
+
+  // Initialize on load
+  window.onload = function() {
+    loadSelectedExam();
+  };
+
+  function loadSelectedExam() {
+    const examType = document.getElementById('exam-selector').value;
+    document.getElementById('quiz-view').style.display = 'block';
+    document.getElementById('results-view').style.display = 'none';
+    document.getElementById('question-container').style.display = 'none';
+    document.getElementById('loading-msg').style.display = 'block';
+    stopConfetti();
+
+    // Reset state
+    currentIndex = 0;
+    score = 0;
+    missedQuestions = [];
+    updateStats();
+
+    google.script.run
+      .withSuccessHandler(function(data) {
+        questions = data;
+        document.getElementById('loading-msg').style.display = 'none';
+        document.getElementById('question-container').style.display = 'block';
+        renderQuestion();
+      })
+      .getExamQuestions(examType);
+  }
+
+  function renderQuestion() {
+    answeredCurrent = false;
+    const q = questions[currentIndex];
+    
+    document.getElementById('q-domain').textContent = q.domain;
+    document.getElementById('q-text').textContent = `${q.number}. ${q.question}`;
+    document.getElementById('feedback-box').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+
+    const optionsDiv = document.getElementById('options-container');
+    optionsDiv.innerHTML = '';
+
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${optText}</span>`;
+      btn.onclick = () => handleAnswer(idx, btn);
+      optionsDiv.appendChild(btn);
+    });
+
+    updateStats();
+  }
+
+  function handleAnswer(selectedIndex, clickedBtn) {
+    if (answeredCurrent) return;
+    answeredCurrent = true;
+
+    const q = questions[currentIndex];
+    const allBtns = document.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackExp = document.getElementById('feedback-explanation');
+    const feedbackCit = document.getElementById('feedback-citation');
+
+    if (selectedIndex === q.answerIndex) {
+      // CORRECT ANSWER: Inform instantly and explain why it is right
+      score++;
+      clickedBtn.classList.add('correct');
+      feedbackBox.className = 'feedback-box success';
+      feedbackTitle.innerHTML = '✅ Spot on! That is the correct choice.';
+      feedbackExp.textContent = `Why it's right: ${q.explanation}`;
+    } else {
+      // INCORRECT ANSWER: Highlight right/wrong & save for end-of-exam flashcards
+      clickedBtn.classList.add('incorrect');
+      allBtns[q.answerIndex].classList.add('correct');
+      missedQuestions.push(q);
+
+      feedbackBox.className = 'feedback-box error';
+      feedbackTitle.innerHTML = `❌ Not quite — the correct answer is ${['A','B','C','D'][q.answerIndex]}.`;
+      feedbackExp.textContent = `Study Note: ${q.explanation}`;
+    }
+
+    feedbackCit.textContent = `📖 Book Source: ${q.bookRef}`;
+    feedbackBox.style.display = 'block';
+
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = (currentIndex === questions.length - 1) 
+      ? 'Finish Exam & Generate Flashcards 🎉' 
+      : 'Next Question →';
+    nextBtn.style.display = 'inline-block';
+
+    updateStats();
+  }
+
+  function nextQuestion() {
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    } else {
+      showFinalResults();
+    }
+  }
+
+  function updateStats() {
+    const answeredCount = currentIndex + (answeredCurrent ? 1 : 0);
+    document.getElementById('stat-progress').textContent = `${Math.min(currentIndex + 1, 60)} / 60`;
+    document.getElementById('stat-correct').textContent = score;
+    document.getElementById('stat-wrong').textContent = missedQuestions.length;
+    
+    const pct = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+    document.getElementById('stat-accuracy').textContent = `${pct}%`;
+
+    const progressPct = (answeredCount / 60) * 100;
+    document.getElementById('progress-fill').style.width = `${progressPct}%`;
+  }
+
+  // =========================================================================
+  // SCORING TIERS & FLASHCARD GENERATION AFTER 60 QUESTIONS
+  // =========================================================================
+  function showFinalResults() {
+    document.getElementById('quiz-view').style.display = 'none';
+    document.getElementById('results-view').style.display = 'block';
+
+    const finalPct = Math.round((score / 60) * 100);
+    document.getElementById('final-score-pct').textContent = `${finalPct}% (${score}/60)`;
+
+    const verdictEl = document.getElementById('final-verdict-msg');
+    const subtextEl = document.getElementById('final-subtext');
+
+    if (finalPct >= 80) {
+      // 80% or above -> Celebrate and say they passed!
+      verdictEl.textContent = "🎉 CONGRATULATIONS! YOU PASSED! 🎉";
+      verdictEl.style.color = "var(--accent-green)";
+      subtextEl.textContent = "Awesome job! You crushed the CompTIA A+ practice objectives and are ready to schedule exam day!";
+      launchConfetti();
+    } else if (finalPct >= 70 && finalPct <= 79) {
+      // 70-79% -> Passed, but barely
+      verdictEl.textContent = "😅 You passed, but barely!";
+      verdictEl.style.color = "var(--accent-amber)";
+      subtextEl.textContent = "You cleared the hurdle, but that margin is razor-thin. Flip through the flashcards below to lock down those weak spots!";
+    } else {
+      // 69% and below
+      verdictEl.textContent = "Study some more and Keep at it. You can DO IT!";
+      verdictEl.style.color = "var(--accent-magenta)";
+      subtextEl.textContent = "Every A+ certified tech started right here. Review the custom flashcards below with your Sybex study guide and run it back!";
+    }
+
+    renderFlashcards();
+  }
+
+  function renderFlashcards() {
+    const grid = document.getElementById('flashcards-grid');
+    document.getElementById('missed-count').textContent = missedQuestions.length;
+    grid.innerHTML = '';
+
+    if (missedQuestions.length === 0) {
+      grid.innerHTML = `<p style="color:var(--accent-green); font-weight:700;">Zero missed questions—100% perfection! No review flashcards needed.</p>`;
+      return;
+    }
+
+    missedQuestions.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'flashcard';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Flashcard ${index + 1}. Click to flip.`);
+      
+      card.onclick = () => card.classList.toggle('flipped');
+      card.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('flipped');
+        }
+      };
+
+      card.innerHTML = `
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div>
+              <div class="fc-tag">Missed Question #${item.number} • ${item.domain}</div>
+              <p style="margin-top:10px; font-weight:600;">${item.question}</p>
+            </div>
+            <div style="font-size:0.8em; color:var(--accent-cyan); font-weight:700;">↻ Click card to reveal answer & book page</div>
+          </div>
+          <div class="flashcard-back">
+            <div>
+              <div class="fc-tag">Correct Answer: ${item.options[item.answerIndex]}</div>
+              <p style="margin-top:8px; font-size:0.92em;">${item.explanation}</p>
+            </div>
+            <div style="font-size:0.82em; color:var(--accent-amber); font-weight:700; border-top:1px solid var(--border-color); padding-top:8px;">
+              📖 Found in: ${item.bookRef}
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // =========================================================================
+  // THEME & ACCESSIBILITY FUNCTIONS
+  // =========================================================================
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('theme-btn');
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.innerHTML = '🌙 Vivid Dark Mode';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.innerHTML = '☀️ Light Mode';
+    }
+  }
+
+  function adjustFontSize(delta) {
+    fontScale = Math.min(1.4, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', fontScale);
+  }
+
+  function toggleDyslexicFont() {
+    const isActive = document.body.classList.toggle('dyslexic-font');
+    const btn = document.getElementById('btn-dyslexic');
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive);
+  }
+
+  function toggleHighContrast() {
+    const html = document.documentElement;
+    const isHigh = html.getAttribute('data-contrast') === 'high';
+    html.setAttribute('data-contrast', isHigh ? 'normal' : 'high');
+    const btn = document.getElementById('btn-contrast');
+    btn.classList.toggle('active', !isHigh);
+    btn.setAttribute('aria-pressed', !isHigh);
+  }
+
+  function speakCurrentQuestion() {
+    if (!('speechSynthesis' in window) || !questions[currentIndex]) return;
+    window.speechSynthesis.cancel();
+    const q = questions[currentIndex];
+    const textToRead = `Question ${q.number}. ${q.question}. Option A: ${q.options[0]}. Option B: ${q.options[1]}. Option C: ${q.options[2]}. Option D: ${q.options[3]}.`;
+    const utterance = new SpeechSynthesisUtterance(textToRead);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // =========================================================================
+  // CELEBRATION CONFETTI ANIMATION (FOR >= 80% SCORE)
+  // =========================================================================
+  let confettiAnimId;
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#00f0ff', '#ff2a85', '#00e676', '#ffab00', '#8b5cf6'];
+    const particles = Array.from({ length: 140 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 140,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tilt: Math.random() * 10 - 10
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        p.y += 3.2;
+        p.x += Math.sin(p.d) * 1.2;
+        if (p.y > canvas.height) p.y = -10;
+      });
+      confettiAnimId = requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  function stopConfetti() {
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+</script>
+
+</body>
+</html>
