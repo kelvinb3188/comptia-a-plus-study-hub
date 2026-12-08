@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CompTIA A+ Study Hub | Core 1 & Core 2</title>
+  <title>CompTIA A+ Study Hub | Core 1 (220-1201) & Core 2 (220-1202)</title>
   <style>
     :root {
       --bg-primary: #0b0e17;
@@ -363,7 +363,7 @@
 
 <main class="container">
   <div class="student-note">
-    <strong style="color:var(--accent-cyan);">Hey fellow A+ study partner!</strong> Every session shuffles all 60 non-repeating questions and scrambles the A–D answer positions from the <em>Sybex CompTIA A+ Complete Study Guide (ISBN 9781394330041)</em> so you truly master the concepts!
+    <strong style="color:var(--accent-cyan);">Hey fellow A+ study partner!</strong> Every session shuffles all 60 non-repeating questions and scrambles the A–D answer positions from the <em>Sybex CompTIA A+ Complete Study Guide, 2-Volume Set (6th Ed. — Vol. 1 220-1201 & Vol. 2 220-1202)</em> so you truly master the exam objectives!
   </div>
 
   <div class="stats-bar">
@@ -429,8 +429,1012 @@
   </section>
 </main>
 
-<script src="questions.js"></script>
 <script>
+  const CORE_1_BANK = [
+    // =========================================================================
+    // DOMAIN 1.0: MOBILE DEVICES (13% -> 8 Questions)
+    // =========================================================================
+    {
+      domain: "1.0 Mobile Devices",
+      question: "A user reports that their laptop LCD screen appears completely black under office lighting, but faint desktop icons are visible when shining a smartphone flashlight directly onto the glass. Which component has most likely failed?",
+      options: ["Digitizer assembly", "LCD backlight or inverter", "Dedicated GPU VRAM", "Hall effect lid sensor"],
+      answerIndex: 1,
+      explanation: "When an image is faintly visible under an external light source, the LCD panel is rendering pixels properly, indicating a failed LED backlight strip or CCFL inverter.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Mobile Devices & Laptop Display Components"
+    },
+    {
+      domain: "1.0 Mobile Devices",
+      question: "Immediately after replacing a cracked laptop display bezel, a technician notices Wi-Fi signal strength drops to one bar whenever the user steps 12 feet away from the access point. What should the technician inspect first?",
+      options: ["DHCP lease duration", "Main and Aux antenna leads attached to the M.2 wireless card", "UEFI Secure Boot state", "Laptop power plan throttling"],
+      answerIndex: 1,
+      explanation: "Laptop Wi-Fi antennas run through the display housing and clip onto miniature U.FL connectors on the wireless NIC; a detached or pinched lead severely degrades range.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Mobile Device Hardware Disassembly & Radios"
+    },
+    {
+      domain: "1.0 Mobile Devices",
+      question: "Which display panel technology delivers infinite contrast ratios and true blacks without requiring a separate backlight layer because each subpixel generates its own light?",
+      options: ["TN (Twisted Nematic)", "IPS (In-Plane Switching)", "VA (Vertical Alignment)", "OLED (Organic Light-Emitting Diode)"],
+      answerIndex: 3,
+      explanation: "OLED pixels are self-emissive and can shut off completely to produce true blacks without backlight bleed.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Mobile Display Technologies"
+    },
+    {
+      domain: "1.0 Mobile Devices",
+      question: "An ultrabook's glass trackpad is pushed upward out of the palm rest and no longer clicks physically. What is the safest immediate action for the technician?",
+      options: ["Press the trackpad down firmly and tighten the bottom chassis screws", "Power down the laptop, disconnect AC power, and safely remove the swollen lithium-ion battery", "Run a Windows battery calibration cycle", "Update the touchpad driver in Device Manager"],
+      answerIndex: 1,
+      explanation: "A swollen lithium-ion battery expands internally against the trackpad and poses a thermal runaway/fire hazard; isolate power and remove it immediately.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Laptop Power & Battery Safety"
+    },
+    {
+      domain: "1.0 Mobile Devices",
+      question: "A company issues 150 iPads to field inspectors and needs corporate Wi-Fi profiles, VPN certificates, and app restrictions pushed automatically over the air upon initial setup. Which platform provides this?",
+      options: ["MDM (Mobile Device Management)", "KVM over IP", "Wake-on-LAN", "UPnP"],
+      answerIndex: 0,
+      explanation: "MDM solutions centrally enroll, configure, enforce security policies, and remotely wipe corporate mobile devices.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 7: Mobile Device Connectivity & MDM"
+    },
+    {
+      domain: "1.0 Mobile Devices",
+      question: "Which short-range wireless standard operates at 13.56 MHz within roughly 4 centimeters to enable contactless tap-to-pay mobile transactions and badge pairing?",
+      options: ["Bluetooth Class 1", "NFC (Near Field Communication)", "IR (Infrared)", "802.11ax"],
+      answerIndex: 1,
+      explanation: "NFC provides low-power, ultra-short-range (<4 cm) communication ideal for mobile wallets and tap-to-pair accessories.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 7: Mobile Device Wireless Connectivity"
+    },
+    {
+      domain: "1.0 Mobile Devices",
+      question: "A mobile user wants a single reversible cable connection at their desk that charges their laptop at 100W while driving dual 4K external monitors and Gigabit Ethernet. Which setup meets this requirement?",
+      options: ["Thunderbolt / USB-C docking station", "Bluetooth PAN tethering", "eSATA port multiplier", "VGA splitter with USB 2.0 hub"],
+      answerIndex: 0,
+      explanation: "A Thunderbolt 4 or USB4/USB-C docking station combines USB Power Delivery (up to 100W–240W), DisplayPort Alt Mode video, and Ethernet over one cable.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Laptop Docking Stations & Port Replicators"
+    },
+    {
+      domain: "1.0 Mobile Devices",
+      question: "A tablet user taps icons on the right side of the screen, but touches consistently register two inches to the left of their finger. Which component requires recalibration or replacement?",
+      options: ["Digitizer", "Backlight inverter", "Ambient light sensor", "Gyroscope"],
+      answerIndex: 0,
+      explanation: "The digitizer is the capacitive touch layer bonded over the display that translates physical touch coordinates into OS input.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Mobile Displays & Digitizers"
+    },
+
+    // =========================================================================
+    // DOMAIN 2.0: NETWORKING (23% -> 14 Questions)
+    // =========================================================================
+    {
+      domain: "2.0 Networking",
+      question: "Which TCP port does LDAPS (LDAP over SSL/TLS) use by default to encrypt Active Directory queries?",
+      options: ["389", "445", "636", "3389"],
+      answerIndex: 2,
+      explanation: "Plaintext LDAP uses port 389, while LDAPS encrypts directory traffic over TCP port 636.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 5: Common Network Ports & Protocols"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which DNS resource record maps a hostname to a 128-bit IPv6 address?",
+      options: ["A", "AAAA", "CNAME", "PTR"],
+      answerIndex: 1,
+      explanation: "An A record resolves a hostname to a 32-bit IPv4 address, whereas a AAAA (quad-A) record resolves to a 128-bit IPv6 address.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 6: Network Services & DNS Record Types"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "A newly imaged Windows PC displays an IPv4 address of 169.254.82.19 and cannot reach internal file servers or the internet. What is the immediate cause?",
+      options: ["The workstation failed to reach a DHCP server and self-assigned an APIPA address", "The NIC is configured for IPv6 only", "The DNS suffix is missing", "The switch port is set to full-duplex"],
+      answerIndex: 0,
+      explanation: "Windows assigns a link-local APIPA address from 169.254.0.0/16 whenever DHCP discovery fails.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 5: IPv4 Addressing & APIPA"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which copper twisted-pair Ethernet cable rating is the minimum required to run 10GBASE-T (10 Gbps) across a full 100-meter horizontal channel?",
+      options: ["Cat 5e", "Cat 6", "Cat 6a", "Cat 3"],
+      answerIndex: 2,
+      explanation: "Cat 6 supports 10 Gbps only up to 55 meters, whereas Cat 6a (Augmented, 500 MHz) sustains 10 Gbps to the full 100-meter limit.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 3: Copper Cabling Standards"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "An installer is pulling network cabling through the air-handling space above a suspended drop ceiling. Which jacket rating is mandated by building fire codes?",
+      options: ["PVC (CM)", "Plenum (CMP)", "Direct Burial", "Riser (CMR)"],
+      answerIndex: 1,
+      explanation: "Plenum-rated (CMP) jackets resist flame spread and emit minimal toxic smoke inside HVAC return-air spaces.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 3: Cable Jacket Fire Ratings"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which IEEE 802.3 standard supplies up to 30W of DC power over twisted-pair Ethernet cabling to power VoIP phones, PTZ cameras, and Wi-Fi access points?",
+      options: ["802.3at (PoE+)", "802.1Q", "802.1X", "802.11ac"],
+      answerIndex: 0,
+      explanation: "IEEE 802.3at (PoE+) delivers up to 30W at the PSE (25.5W at the powered device), compared to 15.4W for original 802.3af.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 6: Power over Ethernet (PoE) Standards"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which wireless standard introduces OFDMA, Target Wake Time (TWT), and support for the 6 GHz spectrum under its Wi-Fi 6E extension?",
+      options: ["802.11n", "802.11ac", "802.11ax", "802.11g"],
+      answerIndex: 2,
+      explanation: "802.11ax (Wi-Fi 6 / 6E) improves high-density throughput using OFDMA and extends into the 6 GHz band.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 7: Wireless Networking & 802.11 Standards"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which TCP/UDP port is used by default for Remote Desktop Protocol (RDP) connections to Windows hosts?",
+      options: ["22", "161", "443", "3389"],
+      answerIndex: 3,
+      explanation: "RDP uses port 3389 by default, whereas SSH uses port 22 and HTTPS uses port 443.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 5: Common TCP/UDP Ports"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "A network technician wants to logically isolate guest wireless traffic from internal corporate workstations on the same physical managed switches. Which feature should be configured?",
+      options: ["VLANs (802.1Q)", "APIPA", "Port forwarding", "CSMA/CD"],
+      answerIndex: 0,
+      explanation: "VLANs segment a physical switch into isolated Layer 2 broadcast domains using 802.1Q VLAN tags.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 6: Managed Switch Features & VLANs"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which fiber-optic cable type uses a narrow 9-micron core and laser light sources to transmit data over distances exceeding 10 kilometers between campus buildings?",
+      options: ["Single-mode fiber (SMF)", "Multimode fiber (MMF)", "RG-6 coaxial", "Twinaxial DAC"],
+      answerIndex: 0,
+      explanation: "Single-mode fiber (typically yellow jacket, ~9 µm core) eliminates modal dispersion for long-haul transmissions.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 3: Fiber-Optic Cabling & Connectors"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which protocol uses UDP port 123 to synchronize system clocks across Active Directory domain controllers, servers, and network switches?",
+      options: ["SNMP", "NTP", "SMTP", "Syslog"],
+      answerIndex: 1,
+      explanation: "Network Time Protocol (NTP, UDP 123) keeps clocks synchronized so Kerberos authentication tickets and event logs remain accurate.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 5: Network Protocols & Services"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which SOHO network service translates multiple private RFC 1918 LAN IP addresses into a single public WAN IP address for internet access?",
+      options: ["PAT / NAT Overload", "DHCP Relay", "DNSSEC", "QoS"],
+      answerIndex: 0,
+      explanation: "Port Address Translation (PAT / NAT Overload) maps multiple internal private IPs to one public IP by tracking unique source port numbers.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 6: Routing, NAT, and PAT"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which protocol operates on TCP ports 20 and 21 to transfer files in plaintext, whereas SFTP encrypts transfers over TCP port 22?",
+      options: ["FTP", "TFTP", "SMB", "AFP"],
+      answerIndex: 0,
+      explanation: "Standard FTP uses TCP 21 (control) and TCP 20 (data) without encryption; SFTP runs over SSH on TCP 22.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 5: File Transfer Protocols"
+    },
+    {
+      domain: "2.0 Networking",
+      question: "Which command-line utility queries DNS servers directly to verify A, MX, or NS records for a domain name?",
+      options: ["nslookup / dig", "tracert", "netstat", "arp -a"],
+      answerIndex: 0,
+      explanation: "nslookup (and dig on Linux/macOS) queries specified DNS servers to troubleshoot name resolution records.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Network Command-Line Utilities"
+    },
+
+    // =========================================================================
+    // DOMAIN 3.0: HARDWARE (25% -> 15 Questions)
+    // =========================================================================
+    {
+      domain: "3.0 Hardware",
+      question: "Which interface protocol allows an M.2 solid-state drive to bypass the SATA controller and communicate directly with the CPU over high-speed PCIe lanes?",
+      options: ["NVMe", "AHCI", "eSATA", "USB 3.2 Gen 1"],
+      answerIndex: 0,
+      explanation: "NVMe (Non-Volatile Memory Express) is engineered specifically for flash storage over PCIe lanes, delivering dramatically higher IOPS and throughput than SATA.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 2: Storage Devices — M.2 & NVMe"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "A laser printer outputs pages with crisp text, but the toner smudges off easily when brushed with a finger. Which assembly has failed?",
+      options: ["Fuser assembly", "Transfer belt", "Pickup roller", "Laser scanner unit"],
+      answerIndex: 0,
+      explanation: "The fuser uses heated rollers and pressure to melt and bond toner particles permanently into paper fibers.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 4: Laser Printing Process & Components"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "A database server requires a 4-drive hardware RAID array that provides block-level striping and can survive the simultaneous failure of ANY two drives without data loss. Which RAID level must be configured?",
+      options: ["RAID 0", "RAID 1", "RAID 5", "RAID 6"],
+      answerIndex: 3,
+      explanation: "RAID 6 writes two independent distributed parity blocks per stripe across at least 4 drives, surviving any two simultaneous drive failures.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 2: RAID Levels & Fault Tolerance"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "What is the exact sequence of the seven steps in the electrophotographic (laser) printing process?",
+      options: [
+        "Processing, Charging, Exposing, Developing, Transferring, Fusing, Cleaning",
+        "Charging, Processing, Exposing, Transferring, Developing, Fusing, Cleaning",
+        "Processing, Exposing, Charging, Developing, Fusing, Transferring, Cleaning",
+        "Cleaning, Processing, Charging, Developing, Exposing, Transferring, Fusing"
+      ],
+      answerIndex: 0,
+      explanation: "Laser printing executes in order: 1. Processing, 2. Charging, 3. Exposing, 4. Developing, 5. Transferring, 6. Fusing, 7. Cleaning.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 4: The Seven-Step Laser Printing Process"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "Which memory technology includes extra parity bits to detect and automatically correct single-bit memory corruption in enterprise servers?",
+      options: ["ECC RAM", "Non-ECC Unbuffered DDR5", "GDDR6", "VRAM"],
+      answerIndex: 0,
+      explanation: "Error-Correcting Code (ECC) RAM prevents silent data corruption and kernel panics on mission-critical servers.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: RAM Types — ECC vs. Non-ECC"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "Which compact motherboard form factor measures 6.7 x 6.7 inches (170 x 170 mm) and typically provides a single PCIe x16 expansion slot?",
+      options: ["Standard ATX", "Micro-ATX", "Mini-ITX", "E-ATX"],
+      answerIndex: 2,
+      explanation: "Mini-ITX boards measure 170 x 170 mm and are built for small-form-factor chassis with one PCIe expansion slot.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Motherboard Form Factors"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "An automotive parts counter needs a printer capable of printing multi-part carbonless customer invoices in a single pass. Which printer type is required?",
+      options: ["Impact (Dot-Matrix) printer", "Direct thermal printer", "Color laser printer", "Inkjet printer"],
+      answerIndex: 0,
+      explanation: "Impact printers strike an ink ribbon physically against the top sheet, transferring pressure through multi-part carbonless forms.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 4: Printer Technologies — Impact Printers"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "Which RAID level combines mirrored pairs into a striped array (minimum 4 drives), delivering high read/write IOPS with zero parity calculation overhead?",
+      options: ["RAID 10 (1+0)", "RAID 5", "RAID 0", "RAID 6"],
+      answerIndex: 0,
+      explanation: "RAID 10 stripes data across mirrored pairs, offering fast rebuilds and high write performance for transactional databases.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 2: Nested RAID (RAID 10)"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "Which motherboard power connector supplies the primary +3.3V, +5V, and +12V rails to the mainboard in modern ATX systems?",
+      options: ["24-pin ATX P1 connector", "4-pin Molex connector", "6-pin PCIe auxiliary connector", "15-pin SATA power connector"],
+      answerIndex: 0,
+      explanation: "The 24-pin main ATX connector feeds core motherboard circuitry, while the 4/8-pin EPS12V connector feeds the CPU VRM.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 2: Power Supply Connectors"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "Which small outline memory module form factor is installed at an angle into retention clips inside laptops and mini-PCs?",
+      options: ["SO-DIMM", "DIMM", "RDIMM", "SIMM"],
+      answerIndex: 0,
+      explanation: "SO-DIMMs (Small Outline DIMMs) are compact memory sticks designed for laptops and small-form-factor systems.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Memory Form Factors"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "Which display interface supports daisy-chaining multiple monitors from a single GPU output using Multi-Stream Transport (MST)?",
+      options: ["DisplayPort", "VGA", "DVI-D Single Link", "Composite RCA"],
+      answerIndex: 0,
+      explanation: "DisplayPort 1.2 and later support MST daisy-chaining of multiple independent monitors over one cable.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 3: Display Cables & Connectors"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "Which CPU socket design places the delicate contact pins inside the motherboard socket rather than on the bottom of the processor package?",
+      options: ["LGA (Land Grid Array)", "PGA (Pin Grid Array)", "ZIF PGA", "BGA soldered"],
+      answerIndex: 0,
+      explanation: "Land Grid Array (LGA) sockets house spring-loaded pins on the motherboard that mate with flat gold pads on the CPU.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: CPU Sockets & Packages"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "A retail point-of-sale receipt printer uses heat-sensitive paper and requires no ink cartridges, ribbons, or toner. Which printer technology is this?",
+      options: ["Thermal printer", "Inkjet printer", "Laser printer", "3D FDM printer"],
+      answerIndex: 0,
+      explanation: "Direct thermal printers apply heat from a thermal printhead onto chemically coated thermal paper, darkening the heated areas.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 4: Thermal Printers"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "When installing two DDR5 sticks into a four-slot desktop motherboard, why should a technician populate the specific slots recommended in the manual (such as A2 and B2)?",
+      options: ["To activate Dual-Channel memory bandwidth across both memory controllers", "To enable ECC parity checking", "To double the physical capacity of each stick", "To bypass UEFI memory training"],
+      answerIndex: 0,
+      explanation: "Populating matched slots across Channel A and Channel B doubles the memory bus width from 64-bit to 128-bit dual-channel mode.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Multi-Channel Memory Installation"
+    },
+    {
+      domain: "3.0 Hardware",
+      question: "Which internal motherboard header connects the chassis power button, reset button, and drive activity LED?",
+      options: ["Front-panel I/O system header", "TPM 2.0 header", "AIO pump 4-pin header", "USB 3.2 Gen 1 19-pin header"],
+      answerIndex: 0,
+      explanation: "The front-panel system header pins connect case switches and status LEDs to the motherboard.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 1: Motherboard Headers & Connectors"
+    },
+
+    // =========================================================================
+    // DOMAIN 4.0: VIRTUALIZATION AND CLOUD COMPUTING (11% -> 7 Questions)
+    // =========================================================================
+    {
+      domain: "4.0 Virtualization & Cloud",
+      question: "A software development team wants to deploy Python microservices without patching guest operating systems, managing hypervisors, or configuring virtual networks—only pushing application code. Which cloud model fits best?",
+      options: ["PaaS (Platform as a Service)", "IaaS (Infrastructure as a Service)", "SaaS (Software as a Service)", "DaaS"],
+      answerIndex: 0,
+      explanation: "PaaS abstracts away servers, storage, and OS maintenance, giving developers a managed runtime platform for their code.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 8: Cloud Service Models (IaaS, PaaS, SaaS)"
+    },
+    {
+      domain: "4.0 Virtualization & Cloud",
+      question: "Which type of hypervisor installs directly onto bare-metal server hardware without requiring an underlying host operating system?",
+      options: ["Type 1 Hypervisor", "Type 2 Hypervisor", "Application Sandbox", "Desktop Emulator"],
+      answerIndex: 0,
+      explanation: "Type 1 bare-metal hypervisors (e.g., VMware ESXi, Microsoft Hyper-V, KVM) run directly on physical hardware for enterprise performance.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 8: Virtualization & Hypervisors"
+    },
+    {
+      domain: "4.0 Virtualization & Cloud",
+      question: "A healthcare organization runs sensitive patient databases on an on-premises private cloud while bursting non-sensitive analytics workloads into AWS during peak periods. Which deployment model is this?",
+      options: ["Hybrid Cloud", "Public Cloud", "Community Cloud", "Private Cloud"],
+      answerIndex: 0,
+      explanation: "A Hybrid Cloud integrates on-premises private infrastructure with public cloud services for workload portability and cloud bursting.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 8: Cloud Deployment Models"
+    },
+    {
+      domain: "4.0 Virtualization & Cloud",
+      question: "Which cloud computing characteristic allows an e-commerce site to automatically add compute instances during a flash sale and release them when traffic normalizes?",
+      options: ["Rapid Elasticity", "Resource Pooling", "Broad Network Access", "On-Demand Self-Service"],
+      answerIndex: 0,
+      explanation: "Rapid elasticity scales resources dynamically outward and inward to match fluctuating workload demand.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 8: Essential Characteristics of Cloud Computing"
+    },
+    {
+      domain: "4.0 Virtualization & Cloud",
+      question: "Before testing a major registry and service modification inside a virtual machine, an engineer captures the VM's exact disk and memory state so they can undo any issues instantly. What is this feature?",
+      options: ["VM Snapshot", "NIC Teaming", "Thick Provisioning", "Live Migration"],
+      answerIndex: 0,
+      explanation: "A snapshot preserves a point-in-time state of a VM so you can roll back immediately if a test or patch fails.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 8: Virtual Machine Operations"
+    },
+    {
+      domain: "4.0 Virtualization & Cloud",
+      question: "Which CPU hardware virtualization feature must be enabled in UEFI/BIOS before a host can run 64-bit guest virtual machines in VirtualBox or VMware Workstation?",
+      options: ["Intel VT-x / AMD-V", "XMP / DOCP", "Secure Boot", "TPM 2.0"],
+      answerIndex: 0,
+      explanation: "Intel VT-x and AMD-V provide hardware-assisted virtualization extensions required by modern hypervisors.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 8: Host Requirements for Virtualization"
+    },
+    {
+      domain: "4.0 Virtualization & Cloud",
+      question: "A company subscribes to Salesforce CRM and Google Workspace so employees can access business applications through a web browser with zero server management. Which cloud model is this?",
+      options: ["SaaS (Software as a Service)", "IaaS (Infrastructure as a Service)", "PaaS (Platform as a Service)", "Colocation"],
+      answerIndex: 0,
+      explanation: "SaaS delivers turnkey, vendor-hosted software applications over the internet on a subscription basis.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 8: Cloud Service Models — SaaS"
+    },
+
+    // =========================================================================
+    // DOMAIN 5.0: HARDWARE AND NETWORK TROUBLESHOOTING (28% -> 16 Questions)
+    // =========================================================================
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A desktop PC displays 'No Bootable Device' on startup, and entering UEFI setup shows the system clock reset to 01/01/2000 and storage mode reverted from AHCI to RAID. What is the root cause?",
+      options: ["Depleted CR2032 CMOS battery", "Failed GPU PCIe lane", "Incorrect DNS server", "Corrupted print spooler"],
+      answerIndex: 0,
+      explanation: "A dead CMOS coin-cell battery causes BIOS/UEFI NVRAM settings and the real-time clock to reset whenever AC power is removed.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Troubleshooting Motherboards & POST"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A workstation abruptly shuts off after 4 minutes of heavy video encoding, and the CPU fans ramp to maximum speed right before power-off. What should the technician inspect first?",
+      options: ["CPU cooler mounting, pump/fan operation, and dried thermal paste", "CMOS battery voltage", "Router DHCP lease pool", "Monitor HDMI cable"],
+      answerIndex: 0,
+      explanation: "Thermal shutdown protection cuts power immediately when CPU temperatures exceed safe limits due to failed cooling or dried thermal paste.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Troubleshooting Overheating & Shutdowns"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "When pressing the power button on a newly built PC, the case fans twitch for a fraction of a second and immediately stop with no video or beep codes. What is the most likely cause?",
+      options: ["Unplugged 8-pin EPS12V CPU power cable or a motherboard standoff shorting against the PCB", "Wrong monitor input selected", "Windows Fast Startup enabled", "Outdated Wi-Fi driver"],
+      answerIndex: 0,
+      explanation: "Immediate PSU protection trip during power-on points to a missing CPU power connector or a short circuit beneath the motherboard.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Troubleshooting No-Power / No-POST"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A workstation emits continuous repeating long beeps during POST and shows no video output. Which component should the technician reseat or test first?",
+      options: ["RAM modules", "Case front-panel audio header", "Secondary SATA storage drive", "Optical drive"],
+      answerIndex: 0,
+      explanation: "Repeating long POST beeps before video initialization are a classic indicator of unseated or faulty system memory.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: POST Beep Codes & Memory Errors"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A user can successfully ping 1.1.1.1 and 8.8.8.8, but every website entered into their browser fails with 'DNS_PROBE_FINISHED_NXDOMAIN.' Where is the issue?",
+      options: ["DNS server configuration or reachability", "Default gateway routing", "Ethernet cable pinout", "APIPA address assignment"],
+      answerIndex: 0,
+      explanation: "Successful external IP pings confirm internet routing works; inability to resolve hostnames isolates the fault to DNS.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Troubleshooting Network Connectivity"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A technician needs to identify which unlabeled port on a 48-port patch panel connects to Wall Jack #22 in a conference room. Which tool should they use?",
+      options: ["Tone generator and inductive probe", "Multimeter", "Loopback plug", "Crimping tool"],
+      answerIndex: 0,
+      explanation: "A tone generator sends an audio frequency down the wall port cable so the technician can trace the matching port at the patch panel with a probe.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Network Cabling Diagnostic Tools"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "An older workstation emits rhythmic metallic clicking sounds from the drive bay accompanied by Windows freezes and 'Cyclic Redundancy Check' read errors. What is happening?",
+      options: ["Imminent mechanical failure of the Hard Disk Drive (HDD)", "NVMe thermal throttling", "Failing CMOS battery", "PSU coil whine"],
+      answerIndex: 0,
+      explanation: "Clicking read/write heads and CRC sector errors signal mechanical HDD failure; back up data immediately.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Troubleshooting Storage Drives"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A monochrome laser printer outputs completely blank sheets of paper even though a brand-new toner cartridge was just installed. Which component has most likely failed?",
+      options: ["Transfer roller / high-voltage transfer power supply", "Paper pickup roller", "Duplexing assembly", "Fuser thermistor"],
+      answerIndex: 0,
+      explanation: "If the transfer roller fails to charge the paper, toner on the photosensitive drum is never pulled onto the sheet.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Troubleshooting Laser Printer Output"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "Employees seated near an office breakroom lose 2.4 GHz Wi-Fi connectivity every day between 12:00 PM and 1:00 PM. What is the most probable cause?",
+      options: ["Electromagnetic interference (EMI) from microwave ovens operating near 2.45 GHz", "DHCP lease expiration", "Spanning Tree Protocol loop", "Expired WPA2 key"],
+      answerIndex: 0,
+      explanation: "Microwave ovens emit strong 2.45 GHz RF noise that disrupts overlapping 2.4 GHz Wi-Fi channels during lunch hours.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Troubleshooting Wireless Interference"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "According to the CompTIA Troubleshooting Methodology, what step comes IMMEDIATELY after 'Establish a theory of probable cause (question the obvious)'?",
+      options: ["Test the theory to determine the cause", "Document findings, actions, and outcomes", "Verify full system functionality", "Establish a plan of action to resolve the problem"],
+      answerIndex: 0,
+      explanation: "CompTIA's 6 steps: 1. Identify problem, 2. Establish theory, 3. Test theory, 4. Establish plan & implement, 5. Verify functionality, 6. Document.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: The CompTIA Troubleshooting Methodology"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A cable tester reports that pins 1 & 2 are swapped with pins 3 & 6 on a newly terminated Cat 6 patch cable. What wiring error occurred?",
+      options: ["One end was wired to T568A and the other end to T568B", "The cable uses RG-59 coaxial connectors", "Split pairs occurred on pins 4 and 5", "The cable exceeds 100 meters"],
+      answerIndex: 0,
+      explanation: "T568A and T568B reverse the green (3,6) and orange (1,2) pairs, creating a crossover cable instead of a straight-through patch cable.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 3 & Chapter 10: Ethernet Pinout Verification"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A user reports vertical black streaks appearing down every page printed on a laser printer, even after replacing the toner cartridge. Which maintenance item should be inspected?",
+      options: ["Scratched photosensitive drum or worn wiper blade / fuser roller", "USB cable shielding", "Printer IP address conflict", "Paper tray size guide"],
+      answerIndex: 0,
+      explanation: "A scratch on the imaging drum or a nicked cleaning blade/fuser sleeve deposits a continuous vertical line of toner down each page.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Laser Printer Image Defects"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A technician suspects a desktop power supply has a dead +12V rail. Which tool should they use to verify exact DC output voltages on the 24-pin and EPS12V connectors?",
+      options: ["Digital multimeter or PSU tester", "Loopback plug", "Tone probe", "Cable crimper"],
+      answerIndex: 0,
+      explanation: "A multimeter or dedicated ATX power supply tester measures +3.3V, +5V, and +12V rail tolerances directly.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Hardware Diagnostic Tools"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A smartphone accidentally dropped into water. What is the first step the user should take to prevent permanent board damage?",
+      options: ["Power the device off immediately, remove the case/SIM tray, and do not connect a charger", "Plug it into a high-wattage charger to heat it up", "Press the power button repeatedly to check the screen", "Use compressed air to blow water deeper into the speakers"],
+      answerIndex: 0,
+      explanation: "Cutting power immediately prevents short circuits across wet motherboard traces; never apply charging voltage to a wet phone.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Mobile Device Liquid Damage"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A workstation intermittently loses network connectivity when a user moves their chair near the wall jack, and link lights on the NIC flicker off. What is the most likely issue?",
+      options: ["Damaged patch cable or loose RJ-45 locking clip", "Incorrect subnet mask", "Corrupted Windows Hosts file", "Expired SSL root certificate"],
+      answerIndex: 0,
+      explanation: "Physical link lights flickering off when a cable is bumped indicates a broken retention tab or internal wire break in the patch cord.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Physical Layer Network Troubleshooting"
+    },
+    {
+      domain: "5.0 Hardware & Network Troubleshooting",
+      question: "A multi-function laser printer displays 'Memory Overflow / Insufficient Memory' when printing large high-resolution architectural PDFs, though plain emails print fine. What is the best solution?",
+      options: ["Add additional RAM to the printer or lower the print DPI quality setting", "Replace the transfer roller", "Switch the printer from DHCP to APIPA", "Replace the fuser assembly"],
+      answerIndex: 0,
+      explanation: "Complex vector/raster pages require larger page buffer RAM inside the printer; expanding printer memory or reducing DPI prevents buffer overflow.",
+      bookRef: "Vol. 1 (220-1201) — Chapter 10: Printer Memory & Spooler Troubleshooting"
+    }
+  ];
+
+  const CORE_2_BANK = [
+    // =========================================================================
+    // DOMAIN 1.0: OPERATING SYSTEMS (28% -> 17 Questions)
+    // =========================================================================
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which Windows command-line utility verifies protected operating system files and replaces corrupted versions using cached copies from the WinSxS store?",
+      options: ["sfc /scannow", "chkdsk /f", "diskpart", "ipconfig /flushdns"],
+      answerIndex: 0,
+      explanation: "System File Checker (sfc /scannow) scans integrity-protected Windows files and restores corrupted DLLs/EXEs.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 12: Windows Command-Line Utilities"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "A Linux administrator needs to grant the file owner read, write, and execute permissions while giving the group and all other users read and execute permissions only. Which command is correct?",
+      options: ["chmod 755 deploy.sh", "chmod 644 deploy.sh", "chmod 777 deploy.sh", "chmod 700 deploy.sh"],
+      answerIndex: 0,
+      explanation: "Octal values: Read=4, Write=2, Execute=1. Owner=7 (4+2+1), Group=5 (4+1), Others=5 (4+1) -> chmod 755.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 14: Linux File Permissions & Ownership"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which minimum Windows 11 edition is required to join an on-premises Active Directory domain, use BitLocker drive encryption, and host Remote Desktop sessions?",
+      options: ["Windows 11 Pro", "Windows 11 Home", "Windows 10 S Mode", "Windows RT"],
+      answerIndex: 0,
+      explanation: "Windows Pro (and Enterprise/Education) unlocks Active Directory domain join, BitLocker, Group Policy, and RDP Host.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 11: Windows Editions & Upgrade Paths"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "A technician installs a new 4TB internal NVMe SSD in Windows Disk Management. Which partition style must be chosen to address the full 4TB capacity on a single partition?",
+      options: ["GPT (GUID Partition Table)", "MBR (Master Boot Record)", "FAT32", "ISO 9660"],
+      answerIndex: 0,
+      explanation: "MBR is capped at 2TB per partition and 4 primary partitions, while GPT supports drives up to 9.4 ZB and UEFI boot.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 12: Disk Management — MBR vs. GPT"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "When sfc /scannow reports that it found corrupt files but was unable to fix some of them, which command repairs the underlying Windows component store image?",
+      options: ["DISM /Online /Cleanup-Image /RestoreHealth", "gpupdate /force", "netsh winsock reset", "bootrec /rebuildbcd"],
+      answerIndex: 0,
+      explanation: "DISM /RestoreHealth repairs the Windows component store using Windows Update so SFC can successfully replace damaged files.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 12: Advanced Windows Repair Tools"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which Windows administrative tool allows an IT administrator to enforce password complexity, disable USB storage, and restrict Control Panel access across domain computers?",
+      options: ["Group Policy Management Console (GPMC / gpedit.msc)", "Device Manager", "Resource Monitor", "Disk Cleanup"],
+      answerIndex: 0,
+      explanation: "Group Policy centrally defines and enforces computer and user configuration policies across Active Directory.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 13: Configuring Windows & Group Policy"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which built-in macOS utility performs automated hourly, daily, and weekly incremental backups to an external drive or network volume?",
+      options: ["Time Machine", "Disk Utility", "Mission Control", "Keychain Access"],
+      answerIndex: 0,
+      explanation: "Time Machine is macOS's native snapshot and incremental backup solution.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 14: macOS Features & Backup Utilities"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "A Windows administrator needs to mirror a 500GB directory structure across a flaky WAN link while preserving NTFS ACL permissions and automatically resuming interrupted files. Which CLI command is best?",
+      options: ["robocopy", "xcopy", "move", "del"],
+      answerIndex: 0,
+      explanation: "Robocopy supports automatic network retries, /MIR directory mirroring, multithreading, and NTFS permission preservation.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 12: Windows File Copy CLI Tools"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which Windows file system natively supports file-level encryption (EFS), granular Access Control Lists (ACLs), disk quotas, and journaling?",
+      options: ["NTFS", "FAT32", "exFAT", "ext3"],
+      answerIndex: 0,
+      explanation: "NTFS is the standard Windows system volume file system providing ACL security, EFS, quotas, and journaling.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 11: File Systems Comparison"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "After modifying a Group Policy Object on a domain controller, a technician wants a client workstation to pull the new policy settings immediately without rebooting. Which command should they run?",
+      options: ["gpupdate /force", "ipconfig /release", "sfc /verifyonly", "chkdsk /r"],
+      answerIndex: 0,
+      explanation: "gpupdate /force triggers an immediate refresh of local and domain Group Policy settings.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 13: Group Policy Administration"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which Linux command displays a live, real-time view of running processes, CPU load, memory usage, and PIDs?",
+      options: ["top", "grep", "pwd", "ls -l"],
+      answerIndex: 0,
+      explanation: "The top command monitors active processes and real-time CPU/RAM utilization in a Linux terminal.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 14: Linux Command-Line Utilities"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which Windows Registry root key stores profile preferences, environment variables, and mapped drives for the currently logged-on user?",
+      options: ["HKEY_CURRENT_USER (HKCU)", "HKEY_LOCAL_MACHINE (HKLM)", "HKEY_CLASSES_ROOT (HKCR)", "HKEY_CURRENT_CONFIG (HKCC)"],
+      answerIndex: 0,
+      explanation: "HKEY_CURRENT_USER contains settings specific to the active user account session.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 13: Windows Registry Hives"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which Windows console allows a technician to inspect System, Security, and Application logs along with Event IDs after an unexpected crash?",
+      options: ["Event Viewer (eventvwr.msc)", "Services (services.msc)", "Task Scheduler", "Performance Monitor"],
+      answerIndex: 0,
+      explanation: "Event Viewer records categorized OS, application, and security audit logs with detailed Event IDs.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 13: Windows Administrative Consoles"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which Linux command-line utility searches inside text files or log outputs for lines matching a specific string or regular expression?",
+      options: ["grep", "chmod", "chown", "dd"],
+      answerIndex: 0,
+      explanation: "grep filters text streams and log files for matching patterns (e.g., grep 'Failed password' /var/log/auth.log).",
+      bookRef: "Vol. 2 (220-1202) — Chapter 14: Linux Text & Log Processing"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which macOS application stores saved Wi-Fi passwords, website credentials, and digital certificates securely on the Mac?",
+      options: ["Keychain Access", "Spotlight", "Boot Camp Assistant", "Terminal"],
+      answerIndex: 0,
+      explanation: "Keychain Access is macOS's encrypted credential and certificate management system.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 14: macOS Security & System Utilities"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which file system is best suited for a 128GB USB flash drive that must read and write files larger than 4GB seamlessly across both Windows and macOS computers?",
+      options: ["exFAT", "FAT32", "NTFS", "APFS"],
+      answerIndex: 0,
+      explanation: "exFAT supports files larger than 4GB and works natively on both Windows and macOS without third-party drivers.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 11: Cross-Platform File Systems"
+    },
+    {
+      domain: "1.0 Operating Systems",
+      question: "Which Linux command updates the local package index and installs software packages on Ubuntu or Debian distributions?",
+      options: ["apt update && apt install", "yum erase", "rpm -qa", "systemctl status"],
+      answerIndex: 0,
+      explanation: "Debian and Ubuntu use APT (Advanced Package Tool) to fetch and install .deb packages.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 14: Linux Package Management"
+    },
+
+    // =========================================================================
+    // DOMAIN 2.0: SECURITY (28% -> 17 Questions)
+    // =========================================================================
+    {
+      domain: "2.0 Security",
+      question: "An attacker sends a tailored email impersonating the company CEO directly to the Chief Financial Officer, requesting an urgent confidential wire transfer. What type of social engineering attack is this?",
+      options: ["Whaling", "Vishing", "Tailgating", "Shoulder surfing"],
+      answerIndex: 0,
+      explanation: "Whaling is spear phishing targeted specifically at high-level executives ('big fish') such as CEOs and CFOs.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 16: Social Engineering Attacks"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which wireless security standard replaces WPA2's 4-way handshake with Simultaneous Authentication of Equals (SAE) to defeat offline dictionary attacks?",
+      options: ["WPA3", "WEP", "WPA-TKIP", "WPS"],
+      answerIndex: 0,
+      explanation: "WPA3 implements SAE to provide forward secrecy and block offline password-cracking attempts.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 17: Wireless Security Protocols"
+    },
+    {
+      domain: "2.0 Security",
+      question: "A security policy requires technicians to log into servers using a physical smart card plus a 6-digit PIN. Which multifactor authentication (MFA) factors are combined?",
+      options: ["Something you have and Something you know", "Something you are and Somewhere you are", "Something you do and Something you have", "Something you know and Something you are"],
+      answerIndex: 0,
+      explanation: "A physical smart card is 'Something you have' (possession) and a memorized PIN is 'Something you know' (knowledge).",
+      bookRef: "Vol. 2 (220-1202) — Chapter 15: Identity & Access Management — MFA"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which security principle states that user accounts and applications should only receive the minimum privileges necessary to complete their authorized tasks?",
+      options: ["Principle of Least Privilege", "Security through Obscurity", "Non-repudiation", "Implicit Allow"],
+      answerIndex: 0,
+      explanation: "Least privilege reduces attack surface and limits damage if a user account or process is compromised.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 15: Access Control Principles"
+    },
+    {
+      domain: "2.0 Security",
+      question: "All files on a shared network drive are suddenly encrypted with a '.locked' extension, and a ransom note demands cryptocurrency within 72 hours for the decryption key. Which malware is responsible?",
+      options: ["Ransomware", "Spyware", "Adware", "Keylogger"],
+      answerIndex: 0,
+      explanation: "Ransomware encrypts files or locks systems and demands ransom payment in exchange for a decryption key.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 16: Malware Types & Symptoms"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which stealthy malware embeds itself deep inside the OS kernel or boot process to hide malicious files, registry keys, and processes from antivirus software?",
+      options: ["Rootkit", "Adware", "Bloatware", "Worm"],
+      answerIndex: 0,
+      explanation: "Rootkits hook low-level OS APIs or kernel drivers to conceal their presence from standard administrative tools.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 16: Rootkits & Advanced Malware"
+    },
+    {
+      domain: "2.0 Security",
+      question: "A data center installs an access control vestibule (mantrap) with dual interlocking doors and badge readers. Which physical attack does this directly prevent?",
+      options: ["Tailgating / Piggybacking", "Dumpster diving", "Evil twin", "DNS poisoning"],
+      answerIndex: 0,
+      explanation: "Access control vestibules and turnstiles prevent unauthorized individuals from following badge-holders through a secure doorway.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 15: Physical Security Controls"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which Windows full-disk encryption feature binds volume encryption keys to the motherboard's TPM chip so data remains unreadable if the drive is stolen?",
+      options: ["BitLocker", "SmartScreen", "Windows Defender Firewall", "UAC"],
+      answerIndex: 0,
+      explanation: "BitLocker encrypts entire OS and data volumes using AES and stores keys in the TPM 2.0 chip.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 18: Workstation Encryption & BitLocker"
+    },
+    {
+      domain: "2.0 Security",
+      question: "An attacker sets up a rogue access point at an airport broadcasting the exact SSID 'Airport_Free_WiFi' with a stronger signal to intercept victim traffic. What is this attack?",
+      options: ["Evil Twin", "Bluejacking", "Bluesnarfing", "MAC filtering"],
+      answerIndex: 0,
+      explanation: "An Evil Twin impersonates a legitimate wireless network's SSID to trick clients into connecting to the attacker's rogue AP.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 17: Wireless Security Threats"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Why should Wi-Fi Protected Setup (WPS) PIN mode be disabled on every SOHO wireless router?",
+      options: ["Its 8-digit PIN is validated in two halves, allowing rapid brute-force cracking", "It forces clients onto 2.4 GHz only", "It disables WPA2 encryption", "It broadcasts admin credentials in plaintext"],
+      answerIndex: 0,
+      explanation: "WPS checks the first 4 digits and next 3 digits separately, allowing attackers to crack the PIN in hours.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 17: SOHO Router Hardening"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which attack floods a target company's web servers with overwhelming traffic from tens of thousands of compromised IoT devices simultaneously?",
+      options: ["DDoS (Distributed Denial of Service)", "On-path (Man-in-the-Middle)", "SQL injection", "Zero-day exploit"],
+      answerIndex: 0,
+      explanation: "A DDoS attack harnesses a distributed botnet to exhaust server bandwidth or compute capacity.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 16: Network Attacks — DoS and DDoS"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which Windows feature prompts for administrator confirmation on a dimmed Secure Desktop whenever an executable attempts to modify system settings?",
+      options: ["User Account Control (UAC)", "File History", "Volume Shadow Copy", "System Restore"],
+      answerIndex: 0,
+      explanation: "UAC blocks unauthorized silent administrative changes by requiring explicit elevation approval.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 18: Windows OS Hardening"
+    },
+    {
+      domain: "2.0 Security",
+      question: "A user receives an urgent text message (SMS) pretending to be from their bank with a link to a fake login portal. Which social engineering attack is this?",
+      options: ["Smishing (SMS Phishing)", "Vishing", "Dumpster diving", "Watering hole"],
+      answerIndex: 0,
+      explanation: "Smishing conducts phishing attacks over SMS/text messaging.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 16: Phishing Variants"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which enterprise authentication server centralizes AAA (Authentication, Authorization, and Accounting) for 802.1X wireless networks and corporate VPNs?",
+      options: ["RADIUS", "Telnet", "SNMPv1", "TFTP"],
+      answerIndex: 0,
+      explanation: "RADIUS validates user credentials against Active Directory for enterprise Wi-Fi (WPA2/WPA3-Enterprise) and VPN access.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 15: Enterprise Authentication & AAA"
+    },
+    {
+      domain: "2.0 Security",
+      question: "What is the security purpose of placing public-facing web and email servers inside a Screened Subnet (DMZ)?",
+      options: ["To isolate external-facing servers from the internal corporate LAN in case a public server is compromised", "To disable firewall packet inspection", "To allow guest Wi-Fi users direct access to domain controllers", "To bypass encryption on port 443"],
+      answerIndex: 0,
+      explanation: "A screened subnet (DMZ) segments untrusted internet traffic from the internal private network.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 17: Firewalls & Screened Subnets"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which attack silently redirects users to a malicious lookalike website even when they type the legitimate URL accurately, by corrupting DNS cache or the local hosts file?",
+      options: ["Pharming", "Shoulder surfing", "Clickjacking", "Adware"],
+      answerIndex: 0,
+      explanation: "Pharming poisons DNS resolution or the hosts file to redirect legitimate domain lookups to a rogue IP address.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 16: DNS & Browser Attacks"
+    },
+    {
+      domain: "2.0 Security",
+      question: "Which dedicated cryptographic chip on modern motherboards stores BitLocker keys, Secure Boot measurements, and Windows Hello biometric hashes?",
+      options: ["TPM 2.0 (Trusted Platform Module)", "CMOS coin cell", "Southbridge controller", "PCIe bridge"],
+      answerIndex: 0,
+      explanation: "TPM 2.0 provides hardware-rooted cryptographic storage and platform integrity verification.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 18: Hardware Security & TPM 2.0"
+    },
+
+    // =========================================================================
+    // DOMAIN 3.0: SOFTWARE TROUBLESHOOTING (23% -> 14 Questions)
+    // =========================================================================
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "Immediately after updating a storage driver, a Windows 11 workstation crashes on boot with 'INACCESSIBLE_BOOT_DEVICE.' What is the quickest recovery step?",
+      options: ["Boot into Safe Mode and roll back the storage driver in Device Manager", "Wipe and reinstall Windows", "Replace the CMOS battery", "Disable virtualization in UEFI"],
+      answerIndex: 0,
+      explanation: "Safe Mode loads minimal baseline drivers, allowing you to roll back the problematic driver cleanly.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting Windows Boot & BSODs"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "According to CompTIA's malware removal best practices, what must a technician do IMMEDIATELY after identifying and researching malware symptoms on an infected workstation?",
+      options: ["Quarantine/isolate the infected system from the network", "Re-enable System Restore", "Educate the end user", "Delete browser cookies"],
+      answerIndex: 0,
+      explanation: "Step 2 of the CompTIA malware removal process is quarantining the infected host to prevent network propagation.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 20: CompTIA 7-Step Malware Removal Process"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "Why does the CompTIA malware removal procedure require disabling System Restore prior to running remediation scans?",
+      options: ["Malware often hides backup copies inside protected System Restore snapshots and can reinfect the OS later", "Antivirus software cannot scan drives while System Restore is active", "System Restore deletes user documents during scans", "Disabling System Restore resets the hosts file"],
+      answerIndex: 0,
+      explanation: "Malware payloads persist inside System Volume Information restore points; disabling System Restore purges infected snapshots before creating a clean one after remediation.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 20: Malware Remediation & System Restore"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "Several print jobs are stuck in a Windows print queue and cannot be canceled normally. What sequence resolves a stalled Windows print spooler?",
+      options: ["Stop the Print Spooler service, clear C:\\Windows\\System32\\spool\\PRINTERS, and restart the Print Spooler service", "Format the C: drive", "Run ipconfig /renew", "Disable Windows Defender"],
+      answerIndex: 0,
+      explanation: "Deleting corrupted .SPL/.SHD files inside the PRINTERS folder while the Spooler service is stopped clears jammed print queues.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting Windows Print Spooler"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "A user's web browser opens unsolicited pop-up ads, changes the default search engine without permission, and displays an unapproved toolbar. What is the cause?",
+      options: ["Browser hijacker / Adware", "Ransomware", "Boot sector virus", "ARP poisoning"],
+      answerIndex: 0,
+      explanation: "Browser hijackers and adware alter browser homepages, search engines, and extensions to generate ad impressions or capture data.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 20: Browser Redirection & Adware"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "A Windows 11 desktop takes over 6 minutes to load the desktop after sign-in due to dozens of third-party utilities launching automatically. Where can a technician disable non-essential auto-launch apps?",
+      options: ["Task Manager -> Startup apps tab", "Disk Management", "Credential Manager", "Windows Memory Diagnostic"],
+      answerIndex: 0,
+      explanation: "The Startup apps tab in Task Manager shows boot impact ratings and lets you disable unnecessary background startup programs.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting Slow OS Performance"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "A domain-joined laptop displays 'The trust relationship between this workstation and the primary domain failed' at the login screen. How should the technician resolve this?",
+      options: ["Log in with a local administrator account, rejoin the PC to a Workgroup, reboot, and rejoin the Active Directory domain", "Run ipconfig /flushdns", "Clear browser cache", "Defragment the NVMe SSD"],
+      answerIndex: 0,
+      explanation: "Disjoining and rejoining the Active Directory domain resets the out-of-sync computer machine account password.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting Domain Trust & Login Errors"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "An Android smartphone feels warm in the user's pocket and drains 70% of its battery in two hours while idle. What is the best first troubleshooting action?",
+      options: ["Open Settings -> Battery Usage to identify and force-stop/uninstall a misbehaving background app", "Replace the SIM card", "Turn off NFC", "Format internal storage"],
+      answerIndex: 0,
+      explanation: "Checking Battery Usage pinpoints runaway background apps stuck in CPU/GPS wakelocks.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting Mobile OS Battery & Apps"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "A desktop accounting program fails to open with 'The code execution cannot proceed because MSVCP140.dll was not found.' What is the safest fix?",
+      options: ["Reinstall or repair the official Microsoft Visual C++ Redistributable package", "Download a standalone DLL from a free DLL website", "Disable Windows Firewall", "Convert the disk from GPT to MBR"],
+      answerIndex: 0,
+      explanation: "Reinstalling the official Visual C++ Redistributable package restores missing runtime libraries without risking trojanized DLLs.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Application Crashes & Missing DLLs"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "A user mistypes their corporate password six times and receives 'The referenced account is currently locked out.' After verifying the user's identity, how does the technician restore access?",
+      options: ["Unlock the user's account in Active Directory Users and Computers (ADUC)", "Delete the user's profile folder", "Reimage the workstation", "Reset the switch port"],
+      answerIndex: 0,
+      explanation: "An administrator unlocks the account in ADUC (or waits for the lockout duration policy timer to expire).",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting Account Lockouts"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "A single app on an iPhone becomes frozen and unresponsive to taps, while the rest of iOS responds normally. How should the user resolve it?",
+      options: ["Open the App Switcher and swipe the frozen app card upward to force-close it", "Erase all content and settings", "Eject the SIM card", "Disable Wi-Fi calling"],
+      answerIndex: 0,
+      explanation: "Force-closing a hung app via the iOS App Switcher terminates its frozen process cleanly.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting Mobile Applications"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "After a Windows feature update, a USB label printer stops working and shows a yellow exclamation icon in Device Manager. What should the technician do first?",
+      options: ["Update or roll back the printer's device driver in Device Manager", "Replace the motherboard", "Run diskpart clean", "Disable UAC"],
+      answerIndex: 0,
+      explanation: "A yellow warning triangle in Device Manager indicates a driver issue; updating or rolling back the driver resolves it.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting Device Drivers"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "What is the FINAL step in CompTIA's 7-step malware removal methodology after verifying full system functionality and re-enabling System Restore?",
+      options: ["Educate the end user on safe browsing and phishing prevention", "Disconnect the network cable", "Boot into Safe Mode", "Disable Windows Update"],
+      answerIndex: 0,
+      explanation: "Step 7 is end-user education to reduce repeat infections from phishing emails or unsafe downloads.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 20: CompTIA Malware Removal — Step 7"
+    },
+    {
+      domain: "3.0 Software Troubleshooting",
+      question: "A user reports that whenever they double-click a link in Outlook, a broken legacy browser opens instead of Microsoft Edge. Where should the technician fix this in Windows?",
+      options: ["Settings -> Apps -> Default apps", "Disk Management", "Event Viewer", "Device Manager"],
+      answerIndex: 0,
+      explanation: "Windows Default apps settings control which browser handles HTTP/HTTPS links and file extensions.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 19: Troubleshooting OS & Browser Settings"
+    },
+
+    // =========================================================================
+    // DOMAIN 4.0: OPERATIONAL PROCEDURES (21% -> 12 Questions)
+    // =========================================================================
+    {
+      domain: "4.0 Operational Procedures",
+      question: "Before donating functional corporate laptops to a local school, a technician must ensure confidential HR records cannot be recovered forensically while keeping the SSDs reusable. Which sanitization method is best?",
+      options: ["Cryptographic Erase / Secure Wipe", "Quick Format", "Emptying the Recycle Bin", "Physical shredding"],
+      answerIndex: 0,
+      explanation: "Cryptographic Erase or certified secure wiping sanitizes all data beyond recovery while leaving the drives intact for reuse.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 21: Data Destruction & Sanitization Methods"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "Which legally binding agreement specifies guaranteed uptime percentages, ticket response times, and financial remedies between an IT service provider and a client?",
+      options: ["SLA (Service Level Agreement)", "NDA (Non-Disclosure Agreement)", "MOU (Memorandum of Understanding)", "AUP (Acceptable Use Policy)"],
+      answerIndex: 0,
+      explanation: "A Service Level Agreement (SLA) defines measurable service metrics, response/resolution windows, and penalties.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 22: Documentation & Service Agreements"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "A technician arrives at a user's workstation and the user is visibly upset because a software crash delayed their quarterly report. What is the most professional approach?",
+      options: ["Listen actively without interrupting, acknowledge their frustration empathetically, and focus calmly on resolving the problem", "Argue that IT didn't cause the crash", "Tell the user to calm down before you will help", "Blame the software vendor and walk away"],
+      answerIndex: 0,
+      explanation: "Active listening, empathy, avoiding defensiveness, and focusing on resolution de-escalate tense customer interactions.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 22: Communication & Professionalism"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "Before applying a major firmware upgrade to a production core router during a maintenance window, what MUST be documented and approved under change management best practices?",
+      options: ["A tested rollback / backout plan", "An employee Acceptable Use Policy", "A software EULA", "A Safety Data Sheet"],
+      answerIndex: 0,
+      explanation: "Change management requires risk analysis, scheduling, stakeholder approval, and a documented rollback plan if the change fails.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 22: Change Management Best Practices"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "Which electrostatic discharge (ESD) precaution should a technician follow before handling bare RAM sticks or a motherboard outside an anti-static bag?",
+      options: ["Attach an ESD wrist strap to an unpainted metal surface on the grounded chassis", "Stand on a plush carpet", "Leave the power supply switched on", "Rub the contacts with a dry cloth"],
+      answerIndex: 0,
+      explanation: "An ESD wrist strap equalizes electrical charge between the technician and the chassis, preventing latent or catastrophic static damage.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 21: Electrostatic Discharge (ESD) Safety"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "A server backup schedule runs a Full backup every Sunday night, and Monday through Friday backs up ONLY files modified since Sunday's Full backup. Which backup type runs on weekdays?",
+      options: ["Differential backup", "Incremental backup", "Synthetic full", "Snapshot only"],
+      answerIndex: 0,
+      explanation: "Differential backups capture all changes since the last Full backup, requiring only the Full backup plus the latest Differential to restore.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 21: Backup & Recovery Strategies"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "Which corporate policy document must employees sign during onboarding to acknowledge permitted and prohibited uses of company laptops, email, and internet access?",
+      options: ["AUP (Acceptable Use Policy)", "SLA (Service Level Agreement)", "SOP (Standard Operating Procedure)", "NDA (Non-Disclosure Agreement)"],
+      answerIndex: 0,
+      explanation: "An Acceptable Use Policy (AUP) defines rules of behavior and acceptable usage for organizational IT resources.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 22: Organizational Policies & Compliance"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "When seizing a workstation suspected of involvement in an internal security breach, what log must record every individual who collects, transfers, or accesses the device?",
+      options: ["Chain of custody form", "Service Level Agreement", "Change advisory board minutes", "Network topology diagram"],
+      answerIndex: 0,
+      explanation: "Chain of custody documentation tracks every custodian of evidence to maintain integrity and legal admissibility.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 21: Incident Response & Chain of Custody"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "Which safety document outlines chemical hazards, required personal protective equipment (PPE), and emergency exposure steps for toner cartridges and cleaning solvents?",
+      options: ["SDS (Safety Data Sheet)", "NDA (Non-Disclosure Agreement)", "MOU (Memorandum of Understanding)", "SLA (Service Level Agreement)"],
+      answerIndex: 0,
+      explanation: "Safety Data Sheets (SDS) provide standardized hazard, PPE, and disposal guidance for workplace chemicals.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 21: Workplace Safety & Environmental Controls"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "Which fire extinguisher class is rated for energized electrical fires inside a server rack without conducting electricity back to the operator?",
+      options: ["Class C (CO2 / clean agent)", "Class A (Water)", "Class K (Wet chemical)", "Class D (Combustible metals)"],
+      answerIndex: 0,
+      explanation: "Class C extinguishers use non-conductive agents safe for live electrical equipment.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 21: Fire Safety & Extinguisher Ratings"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "While troubleshooting a user's company laptop, a technician inadvertently sees files containing suspected illegal content. What is the required response?",
+      options: ["Stop working on the machine immediately, preserve its state, and escalate to management/HR/legal per company policy", "Delete the files quietly and warn the employee", "Copy the files onto a personal USB drive", "Format the laptop drive immediately"],
+      answerIndex: 0,
+      explanation: "Technicians must immediately halt activity, preserve evidence without altering timestamps, and report through official management/legal escalation paths.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 21: Handling Prohibited Content & Escalation"
+    },
+    {
+      domain: "4.0 Operational Procedures",
+      question: "Which scripting file extension is used natively by Windows PowerShell automation scripts?",
+      options: [".ps1", ".sh", ".py", ".bat"],
+      answerIndex: 0,
+      explanation: "PowerShell scripts use the .ps1 extension, whereas Bash scripts use .sh, Python uses .py, and legacy Windows batch files use .bat.",
+      bookRef: "Vol. 2 (220-1202) — Chapter 22: Basics of Scripting & Automation"
+    }
+  ];
+
   const STORAGE_KEY = 'kb_comptia_aplus_missed_v1';
   let questions = [];
   let currentIndex = 0;
@@ -443,7 +1447,6 @@
   let timerSeconds = 5400;
   let timerInterval = null;
 
-  // Unbiased Fisher-Yates Array Shuffle
   function shuffleArray(arr) {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -453,7 +1456,6 @@
     return copy;
   }
 
-  // Deduplicates by question prompt, shuffles question order, and scrambles A-D options
   function buildRandomizedNonRepetitiveExam(rawBank) {
     const seenPrompts = new Set();
     const uniquePool = [];
@@ -706,7 +1708,7 @@
               <div class="fc-tag">${item.exam ? item.exam + ' • ' : ''}Card #${index + 1} • ${item.domain}</div>
               <p style="margin-top:10px; font-weight:600;">${item.question}</p>
             </div>
-            <div style="font-size:0.8em; color:var(--accent-cyan); font-weight:700;">↻ Click card to reveal answer & book page</div>
+            <div style="font-size:0.8em; color:var(--accent-cyan); font-weight:700;">↻ Click card to reveal answer & book section</div>
           </div>
           <div class="flashcard-back">
             <div>
