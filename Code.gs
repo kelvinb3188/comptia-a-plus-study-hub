@@ -2,6 +2,7 @@ const SPREADSHEET_ID = '113mVrCiweHM4UxYAiIxO0H4GUf74gAD-Nr36DOo2LwY';
 const USERS_SHEET_NAME = 'Users';
 const SCORES_SHEET_NAME = 'Exam_Scores';
 const MAX_SCORES_PER_PROFILE = 5;
+const AUTH_SEARCH_TIMEOUT_MS = 2500;
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
@@ -148,75 +149,80 @@ function registerUser(firstName, lastName, usernameOrEmail, password) {
   }
 }
 
+/**
+ * Stops immediately and returns "account not found" if username/password is missing,
+ * no matching account/credential is found, or the lookup exceeds the search timeout.
+ */
 function authenticateUser(usernameOrEmail, password) {
+  const startedAt = Date.now();
+  const notFoundResponse = {
+    success: false,
+    message: 'account not found'
+  };
+
   try {
     const cleanUser = String(usernameOrEmail || '').trim().toLowerCase();
     const rawPass = String(password || '');
 
     if (!cleanUser || !rawPass) {
-      return {
-        success: false,
-        message: 'Please enter both your Username/Email Address and Password.'
-      };
+      return notFoundResponse;
+    }
+
+    if (Date.now() - startedAt > AUTH_SEARCH_TIMEOUT_MS) {
+      return notFoundResponse;
     }
 
     const sheet = getUsersSheet_();
     const lastRow = sheet.getLastRow();
     if (lastRow < 2) {
-      return {
-        success: false,
-        message: 'No accounts found in the database. Please create an account first.'
-      };
+      return notFoundResponse;
     }
 
     const rows = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
     for (let i = 0; i < rows.length; i++) {
+      if (Date.now() - startedAt > AUTH_SEARCH_TIMEOUT_MS) {
+        return notFoundResponse;
+      }
+
       const rowUser = String(rows[i][2] || '').trim();
       if (rowUser.toLowerCase() === cleanUser) {
         const stored = String(rows[i][3] || '').trim();
         const sep = stored.indexOf(':') !== -1 ? ':' : '$';
         const parts = stored.split(sep);
 
-        if (parts.length === 2) {
-          const digest = Utilities.computeDigest(
-            Utilities.DigestAlgorithm.SHA_256,
-            `${parts[0]}:${rawPass}`,
-            Utilities.Charset.UTF_8
-          );
-          const hex = digest
-            .map(function (b) {
-              const v = b < 0 ? b + 256 : b;
-              return ('0' + v.toString(16)).slice(-2);
-            })
-            .join('');
-
-          if (`${parts[0]}${sep}${hex}` === stored) {
-            return {
-              success: true,
-              username: rowUser,
-              firstName: String(rows[i][0] || '').trim(),
-              lastName: String(rows[i][1] || '').trim(),
-              lastScore: rows[i][4] || ''
-            };
-          }
+        if (parts.length !== 2) {
+          return notFoundResponse;
         }
 
-        return {
-          success: false,
-          message: 'Invalid Username/Email Address or Password.'
-        };
+        const digest = Utilities.computeDigest(
+          Utilities.DigestAlgorithm.SHA_256,
+          `${parts[0]}:${rawPass}`,
+          Utilities.Charset.UTF_8
+        );
+        const hex = digest
+          .map(function (b) {
+            const v = b < 0 ? b + 256 : b;
+            return ('0' + v.toString(16)).slice(-2);
+          })
+          .join('');
+
+        if (`${parts[0]}${sep}${hex}` === stored) {
+          return {
+            success: true,
+            username: rowUser,
+            firstName: String(rows[i][0] || '').trim(),
+            lastName: String(rows[i][1] || '').trim(),
+            lastScore: rows[i][4] || ''
+          };
+        }
+
+        return notFoundResponse;
       }
     }
 
-    return {
-      success: false,
-      message: 'Account not found. Please create an account first.'
-    };
+    return notFoundResponse;
   } catch (err) {
-    return {
-      success: false,
-      message: err && err.message ? err.message : String(err)
-    };
+    return notFoundResponse;
   }
 }
 
