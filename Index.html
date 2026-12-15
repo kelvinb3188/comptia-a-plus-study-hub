@@ -1037,6 +1037,9 @@
 </main>
 
 <script>
+  // IMPORTANT: Replace YOUR_DEPLOYMENT_ID with your deployed Google Apps Script /exec URL
+  const APPS_SCRIPT_EXEC_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+
   const NINETY_MINUTES_SECONDS = 90 * 60;
   let activeSessionUser = null;
   let currentUser = null;
@@ -1051,6 +1054,43 @@
   let timerPaused = false;
   let remainingSeconds = NINETY_MINUTES_SECONDS;
   let timerIntervalId = null;
+
+  function callBackend_(action, payload, onSuccess, onFailure) {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      const runner = google.script.run
+        .withSuccessHandler(onSuccess)
+        .withFailureHandler(onFailure);
+
+      if (action === 'register') {
+        runner.registerUser(payload.firstName, payload.lastName, payload.usernameOrEmail, payload.password);
+      } else if (action === 'login') {
+        runner.authenticateUser(payload.usernameOrEmail, payload.password);
+      } else if (action === 'questions') {
+        runner.getExamQuestions(payload.examType);
+      } else if (action === 'updateScore') {
+        runner.updateUserScore(payload.username, payload.examType, payload.score, payload.total, payload.missedCount);
+      }
+      return;
+    }
+
+    fetch(APPS_SCRIPT_EXEC_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action: action }, payload))
+    })
+      .then(function (resp) { return resp.json(); })
+      .then(function (data) {
+        if (action === 'questions') {
+          onSuccess(data && data.questions ? data.questions : []);
+        } else {
+          onSuccess(data);
+        }
+      })
+      .catch(function (err) {
+        if (onFailure) onFailure(err);
+      });
+  }
 
   function formatCountdown_(totalSecs) {
     const safe = Math.max(0, totalSecs);
@@ -1272,8 +1312,10 @@
     btn.disabled = true;
     btn.textContent = 'Saving to Google Sheets...';
 
-    google.script.run
-      .withSuccessHandler(function (res) {
+    callBackend_(
+      'register',
+      { firstName: firstName, lastName: lastName, usernameOrEmail: usernameOrEmail, password: password },
+      function (res) {
         btn.disabled = false;
         btn.textContent = 'Create Account & Choose Exam';
         if (res && res.success) {
@@ -1285,14 +1327,14 @@
           statusEl.textContent = (res && res.message) || 'Could not create account.';
           statusEl.className = 'auth-status error';
         }
-      })
-      .withFailureHandler(function (err) {
+      },
+      function (err) {
         btn.disabled = false;
         btn.textContent = 'Create Account & Choose Exam';
         statusEl.textContent = 'Error saving to Google Sheets: ' + (err && err.message ? err.message : err);
         statusEl.className = 'auth-status error';
-      })
-      .registerUser(firstName, lastName, usernameOrEmail, password);
+      }
+    );
   }
 
   function handleLoginAccount(event) {
@@ -1324,8 +1366,10 @@
       statusEl.className = 'auth-status error';
     }, 4000);
 
-    google.script.run
-      .withSuccessHandler(function (res) {
+    callBackend_(
+      'login',
+      { usernameOrEmail: usernameOrEmail, password: password },
+      function (res) {
         if (settled) return;
         settled = true;
         clearTimeout(clientTimeoutId);
@@ -1339,8 +1383,8 @@
           statusEl.textContent = 'account not found';
           statusEl.className = 'auth-status error';
         }
-      })
-      .withFailureHandler(function () {
+      },
+      function () {
         if (settled) return;
         settled = true;
         clearTimeout(clientTimeoutId);
@@ -1348,8 +1392,8 @@
         btn.textContent = 'Log In & Choose Exam';
         statusEl.textContent = 'account not found';
         statusEl.className = 'auth-status error';
-      })
-      .authenticateUser(usernameOrEmail, password);
+      }
+    );
   }
 
   function openHub(user) {
@@ -1398,19 +1442,21 @@
     missedQuestions = [];
     updateStats();
 
-    google.script.run
-      .withSuccessHandler(function (data) {
+    callBackend_(
+      'questions',
+      { examType: selector.value },
+      function (data) {
         questions = data;
         document.getElementById('loading-msg').style.display = 'none';
         document.getElementById('question-container').style.display = 'block';
         renderQuestion();
         startCountdownInterval_();
-      })
-      .withFailureHandler(function (err) {
+      },
+      function (err) {
         document.getElementById('loading-msg').textContent =
           'Could not load questions: ' + (err && err.message ? err.message : err);
-      })
-      .getExamQuestions(selector.value);
+      }
+    );
   }
 
   function logout() {
@@ -1549,19 +1595,22 @@
     }
 
     if (currentUser && currentUser.username) {
-      google.script.run
-        .withSuccessHandler(function (res) {
+      callBackend_(
+        'updateScore',
+        {
+          username: currentUser.username,
+          examType: examType,
+          score: score,
+          total: total,
+          missedCount: missedQuestions.length
+        },
+        function (res) {
           if (res && res.success && res.topScores) {
             renderTopScoresList_(res.topScores);
           }
-        })
-        .updateUserScore(
-          currentUser.username,
-          examType,
-          score,
-          total,
-          missedQuestions.length
-        );
+        },
+        function () {}
+      );
     }
 
     const verdictEl = document.getElementById('final-verdict-msg');
