@@ -356,6 +356,114 @@
       padding: 0 20px;
     }
 
+    .exam-picker-card {
+      background: var(--bg-card);
+      border: 2px solid var(--accent-cyan);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .exam-picker-card h2 {
+      margin-bottom: 8px;
+      color: var(--accent-cyan);
+    }
+
+    .timer-option-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .timer-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .timer-readout {
+      font-weight: 800;
+      font-size: 1.05em;
+      color: var(--accent-cyan);
+    }
+
+    .timer-readout.warning {
+      color: var(--accent-red);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exam-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .exam-choice-btn {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .exam-choice-btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .exam-choice-btn strong {
+      display: block;
+      font-size: 1.15em;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .exam-choice-btn span {
+      display: block;
+      font-size: 0.9em;
+      color: var(--text-secondary);
+    }
+
     .student-note {
       background: linear-gradient(90deg, rgba(0, 240, 255, 0.12), rgba(139, 92, 246, 0.12));
       border-left: 4px solid var(--accent-cyan);
@@ -574,6 +682,29 @@
       margin: 12px 0;
     }
 
+    .top-scores-box {
+      max-width: 620px;
+      margin: 18px auto 22px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    .top-scores-box h3 {
+      font-size: 0.95em;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .top-scores-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.9em;
+    }
+
     .flashcard-header {
       margin: 28px 0 16px;
       display: flex;
@@ -669,7 +800,7 @@
     <span class="brand-badge">CompTIA A+ PREP</span>
     <div class="exam-select-group" id="exam-nav-group" style="display:none;">
       <label for="exam-selector" style="font-weight:700; font-size:0.9em;">Study Exam:</label>
-      <select id="exam-selector" aria-label="Select CompTIA A+ Exam" onchange="loadSelectedExam()">
+      <select id="exam-selector" aria-label="Select CompTIA A+ Exam" onchange="startCoreExam(this.value)">
         <option value="core1">Core 1 (220-1201) — 60 Questions</option>
         <option value="core2">Core 2 (220-1202) — 60 Questions</option>
       </select>
@@ -700,7 +831,7 @@
 <section id="auth-view" class="auth-wrapper">
   <div class="auth-card">
     <h2 id="auth-heading">Create an Account</h2>
-    <p class="auth-subtitle" id="auth-subtitle">Select Create Account or Log In to connect to your CompTIA A+ profile.</p>
+    <p class="auth-subtitle" id="auth-subtitle">Save your profile to Google Sheets and choose your CompTIA A+ Core exam.</p>
 
     <div class="auth-tabs" role="tablist">
       <button type="button" class="auth-tab active" id="tab-create" role="tab" aria-selected="true" onclick="selectCreateAccountMode()">
@@ -747,7 +878,7 @@
       <div class="auth-status" id="create-status" role="status"></div>
 
       <button type="submit" class="btn-primary" id="create-btn" style="width:100%;">
-        Create Account
+        Create Account &amp; Choose Exam
       </button>
 
       <div class="switch-link-row">
@@ -770,7 +901,7 @@
       <div class="auth-status" id="login-status" role="status"></div>
 
       <button type="submit" class="btn-primary" id="login-btn" style="width:100%;">
-        Log In
+        Log In &amp; Choose Exam
       </button>
 
       <div class="switch-link-row">
@@ -782,78 +913,126 @@
 </section>
 
 <main class="container" id="study-hub" style="display:none;">
-  <div class="student-note">
-    <strong>Hey fellow A+ study partner!</strong> I built this 60-question practice drill straight from my notes in the <em>Sybex CompTIA A+ Complete Study Guide (ISBN 978-1-394-33004-1)</em>. Let's knock out all 60 questions—anything we miss automatically turns into a study flashcard with the exact book reference at the end!
-  </div>
+  <section id="exam-picker-view" class="exam-picker-card">
+    <h2>Welcome, <span id="welcome-firstname">Student</span>! Choose Your CompTIA A+ Core Practice Exam</h2>
+    <p style="color:var(--text-secondary);">
+      Your profile keeps only your <strong>top 5 best scores</strong> in Google Sheets. Choose your exam and optionally activate the 90-minute countdown timer:
+    </p>
 
-  <div class="stats-bar">
-    <div class="stat-pill">
-      <span>Question</span>
-      <strong id="stat-progress">1 / 60</strong>
+    <div class="timer-option-box">
+      <label class="timer-toggle-label" for="opt-90min-timer">
+        <input type="checkbox" id="opt-90min-timer" onchange="syncTimerPreferenceFromPicker()">
+        <span>⏱️ Activate 90-Minute Timed Exam Mode (Optional)</span>
+      </label>
+      <span style="font-size:0.85em; color:var(--text-secondary);">Leave unchecked for untimed practice</span>
     </div>
-    <div class="stat-pill">
-      <span>Correct</span>
-      <strong id="stat-correct" style="color: var(--accent-green);">0</strong>
-    </div>
-    <div class="stat-pill">
-      <span>Missed (Flashcards)</span>
-      <strong id="stat-wrong" style="color: var(--accent-magenta);">0</strong>
-    </div>
-    <div class="stat-pill">
-      <span>Current Accuracy</span>
-      <strong id="stat-accuracy">0%</strong>
-    </div>
-  </div>
 
-  <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
-    <div class="progress-fill" id="progress-fill"></div>
-  </div>
-
-  <section id="quiz-view" class="card" aria-live="polite">
-    <div id="loading-msg">Loading 60 exam questions from Study Guide...</div>
-
-    <div id="question-container" style="display:none;">
-      <span class="domain-tag" id="q-domain">Domain</span>
-      <div class="question-text" id="q-text">Question text goes here...</div>
-
-      <div class="options-list" id="options-container"></div>
-
-      <div class="feedback-box" id="feedback-box">
-        <div class="feedback-title" id="feedback-title"></div>
-        <div id="feedback-explanation"></div>
-        <div class="book-citation" id="feedback-citation"></div>
-      </div>
-
-      <div class="action-row">
-        <button type="button" class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">
-          Next Question →
-        </button>
-      </div>
+    <div class="exam-choice-grid">
+      <button type="button" class="exam-choice-btn" onclick="startCoreExam('core1')">
+        <strong>Core 1 (220-1201) — 60 Questions</strong>
+        <span>Mobile Devices, Networking, Hardware, Virtualization &amp; Cloud, and Hardware/Network Troubleshooting</span>
+      </button>
+      <button type="button" class="exam-choice-btn" onclick="startCoreExam('core2')">
+        <strong>Core 2 (220-1202) — 60 Questions</strong>
+        <span>Operating Systems, Security, Software Troubleshooting, and Operational Procedures</span>
+      </button>
     </div>
   </section>
 
-  <section id="results-view">
-    <div class="result-banner">
-      <div style="text-transform:uppercase; font-weight:800; color:var(--accent-cyan); letter-spacing:1px;">
-        60-Question Practice Exam Complete
-      </div>
-      <div class="result-score" id="final-score-pct">0%</div>
-      <div class="result-message" id="final-verdict-msg"></div>
-      <p id="final-subtext" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 20px;"></p>
-      <button type="button" class="btn-primary" onclick="loadSelectedExam()">↻ Retake Practice Exam</button>
+  <div id="active-exam-area" style="display:none;">
+    <div class="student-note">
+      <strong>Hey fellow A+ study partner!</strong> I built this 60-question practice drill straight from my notes in the <em>Sybex CompTIA A+ Complete Study Guide (ISBN 978-1-394-33004-1)</em>. Let's knock out all 60 questions—anything we miss automatically turns into a study flashcard with the exact book reference at the end!
     </div>
 
-    <div id="flashcards-section">
-      <div class="flashcard-header">
-        <h2>🗂️ Study Flashcards for Missed Questions (<span id="missed-count">0</span>)</h2>
-        <span style="font-size:0.85em; color:var(--text-secondary);">Click any card to flip for answer & book reference</span>
+    <div class="timer-hud" aria-live="polite">
+      <div class="timer-readout" id="timer-display">⏱️ Timer: Off (Untimed Practice)</div>
+      <div class="timer-controls">
+        <button type="button" class="btn-icon" id="btn-toggle-timer" onclick="toggle90MinTimerMidExam()">Enable 90m Timer</button>
+        <button type="button" class="btn-icon" id="btn-pause-timer" onclick="togglePauseTimer()" style="display:none;">Pause</button>
       </div>
-      <div class="flashcards-grid" id="flashcards-grid"></div>
     </div>
-  </section>
+
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span>Question</span>
+        <strong id="stat-progress">1 / 60</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Correct</span>
+        <strong id="stat-correct" style="color: var(--accent-green);">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Missed (Flashcards)</span>
+        <strong id="stat-wrong" style="color: var(--accent-magenta);">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Current Accuracy</span>
+        <strong id="stat-accuracy">0%</strong>
+      </div>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <section id="quiz-view" class="card" aria-live="polite">
+      <div id="loading-msg">Loading 60 exam questions from Study Guide...</div>
+
+      <div id="question-container" style="display:none;">
+        <span class="domain-tag" id="q-domain">Domain</span>
+        <div class="question-text" id="q-text">Question text goes here...</div>
+
+        <div class="options-list" id="options-container"></div>
+
+        <div class="feedback-box" id="feedback-box">
+          <div class="feedback-title" id="feedback-title"></div>
+          <div id="feedback-explanation"></div>
+          <div class="book-citation" id="feedback-citation"></div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="results-view">
+      <div class="result-banner">
+        <div style="text-transform:uppercase; font-weight:800; color:var(--accent-cyan); letter-spacing:1px;">
+          60-Question Practice Exam Complete
+        </div>
+        <div class="result-score" id="final-score-pct">0%</div>
+        <div class="result-message" id="final-verdict-msg"></div>
+        <p id="final-subtext" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 14px;"></p>
+
+        <div class="top-scores-box">
+          <h3>🏆 Top 5 Best Scores on This Profile</h3>
+          <ul class="top-scores-list" id="top-scores-list">
+            <li>Saving attempt and refreshing your top 5 scores...</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="startCoreExam(document.getElementById('exam-selector').value)">↻ Retake This Exam</button>
+          <button type="button" class="btn-primary" onclick="showExamChooser()">⇄ Choose Different Core Exam</button>
+        </div>
+      </div>
+
+      <div id="flashcards-section">
+        <div class="flashcard-header">
+          <h2>🗂️ Study Flashcards for Missed Questions (<span id="missed-count">0</span>)</h2>
+          <span style="font-size:0.85em; color:var(--text-secondary);">Click any card to flip for answer &amp; book reference</span>
+        </div>
+        <div class="flashcards-grid" id="flashcards-grid"></div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <script>
+  const NINETY_MINUTES_SECONDS = 90 * 60;
   let currentUser = null;
   let questions = [];
   let currentIndex = 0;
@@ -861,6 +1040,119 @@
   let missedQuestions = [];
   let answeredCurrent = false;
   let fontScale = 1.0;
+
+  let timerEnabled = false;
+  let timerPaused = false;
+  let remainingSeconds = NINETY_MINUTES_SECONDS;
+  let timerIntervalId = null;
+
+  function formatCountdown_(totalSecs) {
+    const safe = Math.max(0, totalSecs);
+    const mins = Math.floor(safe / 60);
+    const secs = safe % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  function renderTimerHud_() {
+    const displayEl = document.getElementById('timer-display');
+    const toggleBtn = document.getElementById('btn-toggle-timer');
+    const pauseBtn = document.getElementById('btn-pause-timer');
+    if (!displayEl || !toggleBtn || !pauseBtn) return;
+
+    if (!timerEnabled) {
+      displayEl.textContent = '⏱️ Timer: Off (Untimed Practice)';
+      displayEl.classList.remove('warning');
+      toggleBtn.textContent = 'Enable 90m Timer';
+      pauseBtn.style.display = 'none';
+    } else {
+      const pauseLabel = timerPaused ? ' [Paused]' : '';
+      displayEl.textContent = `⏱️ Time Remaining: ${formatCountdown_(remainingSeconds)}${pauseLabel}`;
+      displayEl.classList.toggle('warning', remainingSeconds <= 300);
+      toggleBtn.textContent = 'Turn Off Timer';
+      pauseBtn.style.display = 'inline-block';
+      pauseBtn.textContent = timerPaused ? 'Resume' : 'Pause';
+    }
+  }
+
+  function startCountdownInterval_() {
+    clearCountdownInterval_();
+    if (!timerEnabled) {
+      renderTimerHud_();
+      return;
+    }
+    timerIntervalId = setInterval(function () {
+      if (timerPaused) return;
+      remainingSeconds--;
+      renderTimerHud_();
+      if (remainingSeconds <= 0) {
+        clearCountdownInterval_();
+        showFinalResults(true);
+      }
+    }, 1000);
+    renderTimerHud_();
+  }
+
+  function clearCountdownInterval_() {
+    if (timerIntervalId) {
+      clearInterval(timerIntervalId);
+      timerIntervalId = null;
+    }
+  }
+
+  function syncTimerPreferenceFromPicker() {
+    const pickerCheck = document.getElementById('opt-90min-timer');
+    timerEnabled = Boolean(pickerCheck && pickerCheck.checked);
+    timerPaused = false;
+    remainingSeconds = NINETY_MINUTES_SECONDS;
+    renderTimerHud_();
+  }
+
+  function toggle90MinTimerMidExam() {
+    if (!timerEnabled) {
+      timerEnabled = true;
+      timerPaused = false;
+      remainingSeconds = NINETY_MINUTES_SECONDS;
+      const pickerCheck = document.getElementById('opt-90min-timer');
+      if (pickerCheck) pickerCheck.checked = true;
+      startCountdownInterval_();
+    } else {
+      timerEnabled = false;
+      timerPaused = false;
+      const pickerCheck = document.getElementById('opt-90min-timer');
+      if (pickerCheck) pickerCheck.checked = false;
+      clearCountdownInterval_();
+      renderTimerHud_();
+    }
+  }
+
+  function togglePauseTimer() {
+    if (!timerEnabled) return;
+    timerPaused = !timerPaused;
+    renderTimerHud_();
+  }
+
+  function readSession_() {
+    try {
+      if (!window.sessionStorage) return null;
+      const raw = window.sessionStorage.getItem('aplus_session');
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeSession_(userObj) {
+    try {
+      if (!window.sessionStorage) return;
+      if (userObj) {
+        window.sessionStorage.setItem('aplus_session', JSON.stringify(userObj));
+      } else {
+        window.sessionStorage.removeItem('aplus_session');
+      }
+    } catch (e) {
+      // Ignore storage restrictions
+    }
+  }
 
   function selectCreateAccountMode(statusMsg = '', isSuccess = false) {
     setAuthMode('create', '', statusMsg, isSuccess);
@@ -889,19 +1181,13 @@
       tabLogin.classList.toggle('active', !isCreate);
       tabLogin.setAttribute('aria-selected', String(!isCreate));
     }
-    if (createForm) {
-      createForm.style.display = isCreate ? 'block' : 'none';
-    }
-    if (loginForm) {
-      loginForm.style.display = !isCreate ? 'block' : 'none';
-    }
-    if (heading) {
-      heading.textContent = isCreate ? 'Create an Account' : 'Log In to Your Account';
-    }
+    if (createForm) createForm.style.display = isCreate ? 'block' : 'none';
+    if (loginForm) loginForm.style.display = !isCreate ? 'block' : 'none';
+    if (heading) heading.textContent = isCreate ? 'Create an Account' : 'Log In to Your Account';
     if (subtitle) {
       subtitle.textContent = isCreate
-        ? 'Create your profile in Google Sheets, then log in to start studying.'
-        : 'Enter your Username/Email Address and Password to open the Study Hub.';
+        ? 'Save your profile to Google Sheets and choose your CompTIA A+ Core exam.'
+        : 'Enter your Username/Email Address and Password to choose your Core exam.';
     }
     if (createStatus && isCreate) {
       createStatus.textContent = statusMsg;
@@ -915,12 +1201,8 @@
     if (!isCreate) {
       const loginUserInput = document.getElementById('login-username');
       const loginPassInput = document.getElementById('login-password');
-      if (loginUserInput && prefillUsername) {
-        loginUserInput.value = prefillUsername;
-      }
-      if (loginPassInput) {
-        loginPassInput.value = '';
-      }
+      if (loginUserInput && prefillUsername) loginUserInput.value = prefillUsername;
+      if (loginPassInput) loginPassInput.value = '';
       if (loginUserInput && !loginUserInput.value) {
         loginUserInput.focus();
       } else if (loginPassInput) {
@@ -930,17 +1212,10 @@
   }
 
   (function initAuthView() {
-    try {
-      const saved = sessionStorage.getItem('aplus_session');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.username) {
-          openHub(parsed);
-          return;
-        }
-      }
-    } catch (e) {
-      sessionStorage.removeItem('aplus_session');
+    const saved = readSession_();
+    if (saved && saved.username) {
+      openHub(saved);
+      return;
     }
     selectCreateAccountMode();
   })();
@@ -994,26 +1269,23 @@
     btn.textContent = 'Saving to Google Sheets...';
 
     google.script.run
-      .withSuccessHandler(function(res) {
+      .withSuccessHandler(function (res) {
         btn.disabled = false;
-        btn.textContent = 'Create Account';
+        btn.textContent = 'Create Account & Choose Exam';
         if (res && res.success) {
           document.getElementById('create-account-form').reset();
           checkPasswordStrength('');
-          selectLoginMode(
-            res.username || usernameOrEmail,
-            'Account created! Enter your password below to log in.',
-            true
-          );
+          writeSession_(res);
+          openHub(res);
         } else {
           statusEl.textContent = (res && res.message) || 'Could not create account.';
           statusEl.className = 'auth-status error';
         }
       })
-      .withFailureHandler(function(err) {
+      .withFailureHandler(function (err) {
         btn.disabled = false;
-        btn.textContent = 'Create Account';
-        statusEl.textContent = 'Error creating account: ' + (err && err.message ? err.message : err);
+        btn.textContent = 'Create Account & Choose Exam';
+        statusEl.textContent = 'Error saving to Google Sheets: ' + (err && err.message ? err.message : err);
         statusEl.className = 'auth-status error';
       })
       .registerUser(firstName, lastName, usernameOrEmail, password);
@@ -1030,23 +1302,23 @@
     statusEl.textContent = '';
     statusEl.className = 'auth-status';
     btn.disabled = true;
-    btn.textContent = 'Logging in...';
+    btn.textContent = 'Verifying in Google Sheets...';
 
     google.script.run
-      .withSuccessHandler(function(res) {
+      .withSuccessHandler(function (res) {
         btn.disabled = false;
-        btn.textContent = 'Log In';
+        btn.textContent = 'Log In & Choose Exam';
         if (res && res.success) {
-          sessionStorage.setItem('aplus_session', JSON.stringify(res));
+          writeSession_(res);
           openHub(res);
         } else {
           statusEl.textContent = (res && res.message) || 'Invalid Username/Email Address or Password.';
           statusEl.className = 'auth-status error';
         }
       })
-      .withFailureHandler(function(err) {
+      .withFailureHandler(function (err) {
         btn.disabled = false;
-        btn.textContent = 'Log In';
+        btn.textContent = 'Log In & Choose Exam';
         statusEl.textContent = 'Login error: ' + (err && err.message ? err.message : err);
         statusEl.className = 'auth-status error';
       })
@@ -1059,29 +1331,40 @@
     document.getElementById('study-hub').style.display = 'block';
     document.getElementById('exam-nav-group').style.display = 'flex';
     document.getElementById('user-badge').style.display = 'inline-flex';
-    document.getElementById('user-fullname').textContent =
-      `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username;
-    loadSelectedExam();
+
+    const fullName = `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username;
+    document.getElementById('user-fullname').textContent = fullName;
+    document.getElementById('welcome-firstname').textContent = user.firstName || user.username;
+
+    showExamChooser();
   }
 
-  function logout() {
-    currentUser = null;
-    sessionStorage.removeItem('aplus_session');
+  function showExamChooser() {
+    clearCountdownInterval_();
     stopConfetti();
-    document.getElementById('study-hub').style.display = 'none';
-    document.getElementById('exam-nav-group').style.display = 'none';
-    document.getElementById('user-badge').style.display = 'none';
-    document.getElementById('auth-view').style.display = 'block';
-    selectLoginMode();
+    document.getElementById('exam-picker-view').style.display = 'block';
+    document.getElementById('active-exam-area').style.display = 'none';
   }
 
-  function loadSelectedExam() {
-    const examType = document.getElementById('exam-selector').value;
+  function startCoreExam(examType) {
+    const selector = document.getElementById('exam-selector');
+    if (selector && examType) {
+      selector.value = examType;
+    }
+
+    const pickerCheck = document.getElementById('opt-90min-timer');
+    timerEnabled = Boolean(pickerCheck && pickerCheck.checked);
+    timerPaused = false;
+    remainingSeconds = NINETY_MINUTES_SECONDS;
+
+    document.getElementById('exam-picker-view').style.display = 'none';
+    document.getElementById('active-exam-area').style.display = 'block';
     document.getElementById('quiz-view').style.display = 'block';
     document.getElementById('results-view').style.display = 'none';
     document.getElementById('question-container').style.display = 'none';
     document.getElementById('loading-msg').style.display = 'block';
     stopConfetti();
+    renderTimerHud_();
 
     currentIndex = 0;
     score = 0;
@@ -1089,13 +1372,30 @@
     updateStats();
 
     google.script.run
-      .withSuccessHandler(function(data) {
+      .withSuccessHandler(function (data) {
         questions = data;
         document.getElementById('loading-msg').style.display = 'none';
         document.getElementById('question-container').style.display = 'block';
         renderQuestion();
+        startCountdownInterval_();
       })
-      .getExamQuestions(examType);
+      .withFailureHandler(function (err) {
+        document.getElementById('loading-msg').textContent =
+          'Could not load questions: ' + (err && err.message ? err.message : err);
+      })
+      .getExamQuestions(selector.value);
+  }
+
+  function logout() {
+    clearCountdownInterval_();
+    currentUser = null;
+    writeSession_(null);
+    stopConfetti();
+    document.getElementById('study-hub').style.display = 'none';
+    document.getElementById('exam-nav-group').style.display = 'none';
+    document.getElementById('user-badge').style.display = 'none';
+    document.getElementById('auth-view').style.display = 'block';
+    selectLoginMode();
   }
 
   function renderQuestion() {
@@ -1111,12 +1411,14 @@
     optionsDiv.innerHTML = '';
 
     const letters = ['A', 'B', 'C', 'D'];
-    q.options.forEach((optText, idx) => {
+    q.options.forEach(function (optText, idx) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'option-btn';
       btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${optText}</span>`;
-      btn.onclick = () => handleAnswer(idx, btn);
+      btn.onclick = function () {
+        handleAnswer(idx, btn);
+      };
       optionsDiv.appendChild(btn);
     });
 
@@ -1129,7 +1431,9 @@
 
     const q = questions[currentIndex];
     const allBtns = document.querySelectorAll('.option-btn');
-    allBtns.forEach(b => b.disabled = true);
+    allBtns.forEach(function (b) {
+      b.disabled = true;
+    });
 
     const feedbackBox = document.getElementById('feedback-box');
     const feedbackTitle = document.getElementById('feedback-title');
@@ -1148,7 +1452,7 @@
       missedQuestions.push(q);
 
       feedbackBox.className = 'feedback-box error';
-      feedbackTitle.innerHTML = `❌ Not quite — the correct answer is ${['A','B','C','D'][q.answerIndex]}.`;
+      feedbackTitle.innerHTML = `❌ Not quite — the correct answer is ${['A', 'B', 'C', 'D'][q.answerIndex]}.`;
       feedbackExp.textContent = `Study Note: ${q.explanation}`;
     }
 
@@ -1169,7 +1473,7 @@
       currentIndex++;
       renderQuestion();
     } else {
-      showFinalResults();
+      showFinalResults(false);
     }
   }
 
@@ -1187,34 +1491,69 @@
     document.getElementById('progress-fill').style.width = `${progressPct}%`;
   }
 
-  function showFinalResults() {
+  function renderTopScoresList_(topScores) {
+    const listEl = document.getElementById('top-scores-list');
+    if (!listEl) return;
+    if (!Array.isArray(topScores) || topScores.length === 0) {
+      listEl.innerHTML = '<li>No scores saved yet.</li>';
+      return;
+    }
+    listEl.innerHTML = topScores
+      .slice(0, 5)
+      .map(function (entry, idx) {
+        return `<li>#${idx + 1}: <strong>${entry.percentage}</strong> (${entry.score}) — ${entry.examType}</li>`;
+      })
+      .join('');
+  }
+
+  function showFinalResults(timedOut) {
+    clearCountdownInterval_();
     document.getElementById('quiz-view').style.display = 'none';
     document.getElementById('results-view').style.display = 'block';
 
     const total = questions.length || 60;
     const finalPct = Math.round((score / total) * 100);
+    const examType = document.getElementById('exam-selector').value;
     document.getElementById('final-score-pct').textContent = `${finalPct}% (${score}/${total})`;
 
+    const topBoxList = document.getElementById('top-scores-list');
+    if (topBoxList) {
+      topBoxList.innerHTML = '<li>Saving score and updating your top 5 scores...</li>';
+    }
+
     if (currentUser && currentUser.username) {
-      google.script.run.updateUserScore(currentUser.username, score, total);
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.success && res.topScores) {
+            renderTopScoresList_(res.topScores);
+          }
+        })
+        .updateUserScore(
+          currentUser.username,
+          examType,
+          score,
+          total,
+          missedQuestions.length
+        );
     }
 
     const verdictEl = document.getElementById('final-verdict-msg');
     const subtextEl = document.getElementById('final-subtext');
+    const timeNote = timedOut ? ' (90-minute timer expired.)' : '';
 
     if (finalPct >= 80) {
-      verdictEl.textContent = "🎉 CONGRATULATIONS! YOU PASSED! 🎉";
-      verdictEl.style.color = "var(--accent-green)";
-      subtextEl.textContent = "Awesome job! You crushed the CompTIA A+ practice objectives and are ready to schedule exam day!";
+      verdictEl.textContent = `🎉 CONGRATULATIONS! YOU PASSED! 🎉${timeNote}`;
+      verdictEl.style.color = 'var(--accent-green)';
+      subtextEl.textContent = 'Awesome job! You crushed the CompTIA A+ practice objectives and are ready to schedule exam day!';
       launchConfetti();
     } else if (finalPct >= 70 && finalPct <= 79) {
-      verdictEl.textContent = "😅 You passed, but barely!";
-      verdictEl.style.color = "var(--accent-amber)";
-      subtextEl.textContent = "You cleared the hurdle, but that margin is razor-thin. Flip through the flashcards below to lock down those weak spots!";
+      verdictEl.textContent = `😅 You passed, but barely!${timeNote}`;
+      verdictEl.style.color = 'var(--accent-amber)';
+      subtextEl.textContent = 'You cleared the hurdle, but that margin is razor-thin. Flip through the flashcards below to lock down those weak spots!';
     } else {
-      verdictEl.textContent = "Study some more and Keep at it. You can DO IT!";
-      verdictEl.style.color = "var(--accent-magenta)";
-      subtextEl.textContent = "Every A+ certified tech started right here. Review the custom flashcards below with your Sybex study guide and run it back!";
+      verdictEl.textContent = `Study some more and Keep at it. You can DO IT!${timeNote}`;
+      verdictEl.style.color = 'var(--accent-magenta)';
+      subtextEl.textContent = 'Every A+ certified tech started right here. Review the custom flashcards below with your Sybex study guide and run it back!';
     }
 
     renderFlashcards();
@@ -1226,19 +1565,21 @@
     grid.innerHTML = '';
 
     if (missedQuestions.length === 0) {
-      grid.innerHTML = `<p style="color:var(--accent-green); font-weight:700;">Zero missed questions—100% perfection! No review flashcards needed.</p>`;
+      grid.innerHTML = '<p style="color:var(--accent-green); font-weight:700;">Zero missed questions—100% perfection! No review flashcards needed.</p>';
       return;
     }
 
-    missedQuestions.forEach((item, index) => {
+    missedQuestions.forEach(function (item, index) {
       const card = document.createElement('div');
       card.className = 'flashcard';
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', `Flashcard ${index + 1}. Click to flip.`);
 
-      card.onclick = () => card.classList.toggle('flipped');
-      card.onkeydown = (e) => {
+      card.onclick = function () {
+        card.classList.toggle('flipped');
+      };
+      card.onkeydown = function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           card.classList.toggle('flipped');
@@ -1252,7 +1593,7 @@
               <div class="fc-tag">Missed Question #${item.number} • ${item.domain}</div>
               <p style="margin-top:10px; font-weight:600;">${item.question}</p>
             </div>
-            <div style="font-size:0.8em; color:var(--accent-cyan); font-weight:700;">↻ Click card to reveal answer & book reference</div>
+            <div style="font-size:0.8em; color:var(--accent-cyan); font-weight:700;">↻ Click card to reveal answer &amp; book reference</div>
           </div>
           <div class="flashcard-back">
             <div>
@@ -1319,18 +1660,20 @@
     canvas.height = window.innerHeight;
 
     const colors = ['#00f0ff', '#ff2a85', '#00e676', '#ffab00', '#8b5cf6'];
-    const particles = Array.from({ length: 140 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height - canvas.height,
-      r: Math.random() * 6 + 4,
-      d: Math.random() * 140,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      tilt: Math.random() * 10 - 10
-    }));
+    const particles = Array.from({ length: 140 }, function () {
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 140,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 10
+      };
+    });
 
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
+      particles.forEach(function (p) {
         ctx.beginPath();
         ctx.fillStyle = p.color;
         ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
